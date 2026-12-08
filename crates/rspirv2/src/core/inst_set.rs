@@ -450,6 +450,21 @@ pub enum CoreInstSet {
     SpecConstantDataKHR(OpSpecConstantDataKHR),
     PoisonKHR(OpPoisonKHR),
     FreezeKHR(OpFreezeKHR),
+    GetInstanceCustomIndexAtLevelAMDX(OpGetInstanceCustomIndexAtLevelAMDX),
+    GetInstanceIdAtLevelAMDX(OpGetInstanceIdAtLevelAMDX),
+    GetObjectToWorldAtLevelAMDX(OpGetObjectToWorldAtLevelAMDX),
+    GetWorldToObjectAtLevelAMDX(OpGetWorldToObjectAtLevelAMDX),
+    RayQueryGetIntersectionInstanceLevelAMDX(OpRayQueryGetIntersectionInstanceLevelAMDX),
+    RayQueryGetIntersectionInstanceCustomIndexAtLevelAMDX(
+        OpRayQueryGetIntersectionInstanceCustomIndexAtLevelAMDX,
+    ),
+    RayQueryGetIntersectionInstanceIdAtLevelAMDX(OpRayQueryGetIntersectionInstanceIdAtLevelAMDX),
+    RayQueryGetIntersectionObjectToWorldAtLevelAMDX(
+        OpRayQueryGetIntersectionObjectToWorldAtLevelAMDX,
+    ),
+    RayQueryGetIntersectionWorldToObjectAtLevelAMDX(
+        OpRayQueryGetIntersectionWorldToObjectAtLevelAMDX,
+    ),
     HitObjectRecordHitMotionNV(OpHitObjectRecordHitMotionNV),
     HitObjectRecordHitWithIndexMotionNV(OpHitObjectRecordHitWithIndexMotionNV),
     HitObjectRecordMissMotionNV(OpHitObjectRecordMissMotionNV),
@@ -943,6 +958,9 @@ pub enum CoreInstSet {
     TaskSequenceGetALTERA(OpTaskSequenceGetALTERA),
     TaskSequenceReleaseALTERA(OpTaskSequenceReleaseALTERA),
     TypeTaskSequenceALTERA(OpTypeTaskSequenceALTERA),
+    SubgroupBitcastShuffleINTEL(OpSubgroupBitcastShuffleINTEL),
+    StochasticRoundFToFINTEL(OpStochasticRoundFToFINTEL),
+    ClampStochasticRoundFToSINTEL(OpClampStochasticRoundFToSINTEL),
     SubgroupBlockPrefetchINTEL(OpSubgroupBlockPrefetchINTEL),
     Subgroup2DBlockLoadINTEL(OpSubgroup2DBlockLoadINTEL),
     Subgroup2DBlockLoadTransformINTEL(OpSubgroup2DBlockLoadTransformINTEL),
@@ -961,6 +979,7 @@ pub enum CoreInstSet {
     ConditionalCopyObjectINTEL(OpConditionalCopyObjectINTEL),
     PredicatedLoadINTEL(OpPredicatedLoadINTEL),
     PredicatedStoreINTEL(OpPredicatedStoreINTEL),
+    PauseINTEL(OpPauseINTEL),
     GroupIMulKHR(OpGroupIMulKHR),
     GroupFMulKHR(OpGroupFMulKHR),
     GroupBitwiseAndKHR(OpGroupBitwiseAndKHR),
@@ -969,6 +988,7 @@ pub enum CoreInstSet {
     GroupLogicalAndKHR(OpGroupLogicalAndKHR),
     GroupLogicalOrKHR(OpGroupLogicalOrKHR),
     GroupLogicalXorKHR(OpGroupLogicalXorKHR),
+    ClampConvertFToSINTEL(OpClampConvertFToSINTEL),
     RoundFToTF32INTEL(OpRoundFToTF32INTEL),
     MaskedGatherINTEL(OpMaskedGatherINTEL),
     MaskedScatterINTEL(OpMaskedScatterINTEL),
@@ -1484,6 +1504,27 @@ impl InstEncoding for CoreInstSet {
             Self::SpecConstantDataKHR(inst) => InstEncoding::id_result(inst).to_optional(),
             Self::PoisonKHR(inst) => InstEncoding::id_result(inst).to_optional(),
             Self::FreezeKHR(inst) => InstEncoding::id_result(inst).to_optional(),
+            Self::GetInstanceCustomIndexAtLevelAMDX(inst) => {
+                InstEncoding::id_result(inst).to_optional()
+            }
+            Self::GetInstanceIdAtLevelAMDX(inst) => InstEncoding::id_result(inst).to_optional(),
+            Self::GetObjectToWorldAtLevelAMDX(inst) => InstEncoding::id_result(inst).to_optional(),
+            Self::GetWorldToObjectAtLevelAMDX(inst) => InstEncoding::id_result(inst).to_optional(),
+            Self::RayQueryGetIntersectionInstanceLevelAMDX(inst) => {
+                InstEncoding::id_result(inst).to_optional()
+            }
+            Self::RayQueryGetIntersectionInstanceCustomIndexAtLevelAMDX(inst) => {
+                InstEncoding::id_result(inst).to_optional()
+            }
+            Self::RayQueryGetIntersectionInstanceIdAtLevelAMDX(inst) => {
+                InstEncoding::id_result(inst).to_optional()
+            }
+            Self::RayQueryGetIntersectionObjectToWorldAtLevelAMDX(inst) => {
+                InstEncoding::id_result(inst).to_optional()
+            }
+            Self::RayQueryGetIntersectionWorldToObjectAtLevelAMDX(inst) => {
+                InstEncoding::id_result(inst).to_optional()
+            }
             Self::HitObjectRecordHitMotionNV(inst) => InstEncoding::id_result(inst).to_optional(),
             Self::HitObjectRecordHitWithIndexMotionNV(inst) => {
                 InstEncoding::id_result(inst).to_optional()
@@ -2217,6 +2258,11 @@ impl InstEncoding for CoreInstSet {
             Self::TaskSequenceGetALTERA(inst) => InstEncoding::id_result(inst).to_optional(),
             Self::TaskSequenceReleaseALTERA(inst) => InstEncoding::id_result(inst).to_optional(),
             Self::TypeTaskSequenceALTERA(inst) => InstEncoding::id_result(inst).to_optional(),
+            Self::SubgroupBitcastShuffleINTEL(inst) => InstEncoding::id_result(inst).to_optional(),
+            Self::StochasticRoundFToFINTEL(inst) => InstEncoding::id_result(inst).to_optional(),
+            Self::ClampStochasticRoundFToSINTEL(inst) => {
+                InstEncoding::id_result(inst).to_optional()
+            }
             Self::SubgroupBlockPrefetchINTEL(inst) => InstEncoding::id_result(inst).to_optional(),
             Self::Subgroup2DBlockLoadINTEL(inst) => InstEncoding::id_result(inst).to_optional(),
             Self::Subgroup2DBlockLoadTransformINTEL(inst) => {
@@ -2247,6 +2293,7 @@ impl InstEncoding for CoreInstSet {
             Self::ConditionalCopyObjectINTEL(inst) => InstEncoding::id_result(inst).to_optional(),
             Self::PredicatedLoadINTEL(inst) => InstEncoding::id_result(inst).to_optional(),
             Self::PredicatedStoreINTEL(inst) => InstEncoding::id_result(inst).to_optional(),
+            Self::PauseINTEL(inst) => InstEncoding::id_result(inst).to_optional(),
             Self::GroupIMulKHR(inst) => InstEncoding::id_result(inst).to_optional(),
             Self::GroupFMulKHR(inst) => InstEncoding::id_result(inst).to_optional(),
             Self::GroupBitwiseAndKHR(inst) => InstEncoding::id_result(inst).to_optional(),
@@ -2255,6 +2302,7 @@ impl InstEncoding for CoreInstSet {
             Self::GroupLogicalAndKHR(inst) => InstEncoding::id_result(inst).to_optional(),
             Self::GroupLogicalOrKHR(inst) => InstEncoding::id_result(inst).to_optional(),
             Self::GroupLogicalXorKHR(inst) => InstEncoding::id_result(inst).to_optional(),
+            Self::ClampConvertFToSINTEL(inst) => InstEncoding::id_result(inst).to_optional(),
             Self::RoundFToTF32INTEL(inst) => InstEncoding::id_result(inst).to_optional(),
             Self::MaskedGatherINTEL(inst) => InstEncoding::id_result(inst).to_optional(),
             Self::MaskedScatterINTEL(inst) => InstEncoding::id_result(inst).to_optional(),
@@ -2874,6 +2922,33 @@ impl InstEncoding for CoreInstSet {
             Self::SpecConstantDataKHR(inst) => InstEncoding::id_result_type(inst).to_optional(),
             Self::PoisonKHR(inst) => InstEncoding::id_result_type(inst).to_optional(),
             Self::FreezeKHR(inst) => InstEncoding::id_result_type(inst).to_optional(),
+            Self::GetInstanceCustomIndexAtLevelAMDX(inst) => {
+                InstEncoding::id_result_type(inst).to_optional()
+            }
+            Self::GetInstanceIdAtLevelAMDX(inst) => {
+                InstEncoding::id_result_type(inst).to_optional()
+            }
+            Self::GetObjectToWorldAtLevelAMDX(inst) => {
+                InstEncoding::id_result_type(inst).to_optional()
+            }
+            Self::GetWorldToObjectAtLevelAMDX(inst) => {
+                InstEncoding::id_result_type(inst).to_optional()
+            }
+            Self::RayQueryGetIntersectionInstanceLevelAMDX(inst) => {
+                InstEncoding::id_result_type(inst).to_optional()
+            }
+            Self::RayQueryGetIntersectionInstanceCustomIndexAtLevelAMDX(inst) => {
+                InstEncoding::id_result_type(inst).to_optional()
+            }
+            Self::RayQueryGetIntersectionInstanceIdAtLevelAMDX(inst) => {
+                InstEncoding::id_result_type(inst).to_optional()
+            }
+            Self::RayQueryGetIntersectionObjectToWorldAtLevelAMDX(inst) => {
+                InstEncoding::id_result_type(inst).to_optional()
+            }
+            Self::RayQueryGetIntersectionWorldToObjectAtLevelAMDX(inst) => {
+                InstEncoding::id_result_type(inst).to_optional()
+            }
             Self::HitObjectRecordHitMotionNV(inst) => {
                 InstEncoding::id_result_type(inst).to_optional()
             }
@@ -3759,6 +3834,15 @@ impl InstEncoding for CoreInstSet {
                 InstEncoding::id_result_type(inst).to_optional()
             }
             Self::TypeTaskSequenceALTERA(inst) => InstEncoding::id_result_type(inst).to_optional(),
+            Self::SubgroupBitcastShuffleINTEL(inst) => {
+                InstEncoding::id_result_type(inst).to_optional()
+            }
+            Self::StochasticRoundFToFINTEL(inst) => {
+                InstEncoding::id_result_type(inst).to_optional()
+            }
+            Self::ClampStochasticRoundFToSINTEL(inst) => {
+                InstEncoding::id_result_type(inst).to_optional()
+            }
             Self::SubgroupBlockPrefetchINTEL(inst) => {
                 InstEncoding::id_result_type(inst).to_optional()
             }
@@ -3805,6 +3889,7 @@ impl InstEncoding for CoreInstSet {
             }
             Self::PredicatedLoadINTEL(inst) => InstEncoding::id_result_type(inst).to_optional(),
             Self::PredicatedStoreINTEL(inst) => InstEncoding::id_result_type(inst).to_optional(),
+            Self::PauseINTEL(inst) => InstEncoding::id_result_type(inst).to_optional(),
             Self::GroupIMulKHR(inst) => InstEncoding::id_result_type(inst).to_optional(),
             Self::GroupFMulKHR(inst) => InstEncoding::id_result_type(inst).to_optional(),
             Self::GroupBitwiseAndKHR(inst) => InstEncoding::id_result_type(inst).to_optional(),
@@ -3813,6 +3898,7 @@ impl InstEncoding for CoreInstSet {
             Self::GroupLogicalAndKHR(inst) => InstEncoding::id_result_type(inst).to_optional(),
             Self::GroupLogicalOrKHR(inst) => InstEncoding::id_result_type(inst).to_optional(),
             Self::GroupLogicalXorKHR(inst) => InstEncoding::id_result_type(inst).to_optional(),
+            Self::ClampConvertFToSINTEL(inst) => InstEncoding::id_result_type(inst).to_optional(),
             Self::RoundFToTF32INTEL(inst) => InstEncoding::id_result_type(inst).to_optional(),
             Self::MaskedGatherINTEL(inst) => InstEncoding::id_result_type(inst).to_optional(),
             Self::MaskedScatterINTEL(inst) => InstEncoding::id_result_type(inst).to_optional(),
@@ -4287,6 +4373,25 @@ impl InstEncoding for CoreInstSet {
             Self::SpecConstantDataKHR(inst) => InstEncoding::encode(inst, writer),
             Self::PoisonKHR(inst) => InstEncoding::encode(inst, writer),
             Self::FreezeKHR(inst) => InstEncoding::encode(inst, writer),
+            Self::GetInstanceCustomIndexAtLevelAMDX(inst) => InstEncoding::encode(inst, writer),
+            Self::GetInstanceIdAtLevelAMDX(inst) => InstEncoding::encode(inst, writer),
+            Self::GetObjectToWorldAtLevelAMDX(inst) => InstEncoding::encode(inst, writer),
+            Self::GetWorldToObjectAtLevelAMDX(inst) => InstEncoding::encode(inst, writer),
+            Self::RayQueryGetIntersectionInstanceLevelAMDX(inst) => {
+                InstEncoding::encode(inst, writer)
+            }
+            Self::RayQueryGetIntersectionInstanceCustomIndexAtLevelAMDX(inst) => {
+                InstEncoding::encode(inst, writer)
+            }
+            Self::RayQueryGetIntersectionInstanceIdAtLevelAMDX(inst) => {
+                InstEncoding::encode(inst, writer)
+            }
+            Self::RayQueryGetIntersectionObjectToWorldAtLevelAMDX(inst) => {
+                InstEncoding::encode(inst, writer)
+            }
+            Self::RayQueryGetIntersectionWorldToObjectAtLevelAMDX(inst) => {
+                InstEncoding::encode(inst, writer)
+            }
             Self::HitObjectRecordHitMotionNV(inst) => InstEncoding::encode(inst, writer),
             Self::HitObjectRecordHitWithIndexMotionNV(inst) => InstEncoding::encode(inst, writer),
             Self::HitObjectRecordMissMotionNV(inst) => InstEncoding::encode(inst, writer),
@@ -4880,6 +4985,9 @@ impl InstEncoding for CoreInstSet {
             Self::TaskSequenceGetALTERA(inst) => InstEncoding::encode(inst, writer),
             Self::TaskSequenceReleaseALTERA(inst) => InstEncoding::encode(inst, writer),
             Self::TypeTaskSequenceALTERA(inst) => InstEncoding::encode(inst, writer),
+            Self::SubgroupBitcastShuffleINTEL(inst) => InstEncoding::encode(inst, writer),
+            Self::StochasticRoundFToFINTEL(inst) => InstEncoding::encode(inst, writer),
+            Self::ClampStochasticRoundFToSINTEL(inst) => InstEncoding::encode(inst, writer),
             Self::SubgroupBlockPrefetchINTEL(inst) => InstEncoding::encode(inst, writer),
             Self::Subgroup2DBlockLoadINTEL(inst) => InstEncoding::encode(inst, writer),
             Self::Subgroup2DBlockLoadTransformINTEL(inst) => InstEncoding::encode(inst, writer),
@@ -4898,6 +5006,7 @@ impl InstEncoding for CoreInstSet {
             Self::ConditionalCopyObjectINTEL(inst) => InstEncoding::encode(inst, writer),
             Self::PredicatedLoadINTEL(inst) => InstEncoding::encode(inst, writer),
             Self::PredicatedStoreINTEL(inst) => InstEncoding::encode(inst, writer),
+            Self::PauseINTEL(inst) => InstEncoding::encode(inst, writer),
             Self::GroupIMulKHR(inst) => InstEncoding::encode(inst, writer),
             Self::GroupFMulKHR(inst) => InstEncoding::encode(inst, writer),
             Self::GroupBitwiseAndKHR(inst) => InstEncoding::encode(inst, writer),
@@ -4906,6 +5015,7 @@ impl InstEncoding for CoreInstSet {
             Self::GroupLogicalAndKHR(inst) => InstEncoding::encode(inst, writer),
             Self::GroupLogicalOrKHR(inst) => InstEncoding::encode(inst, writer),
             Self::GroupLogicalXorKHR(inst) => InstEncoding::encode(inst, writer),
+            Self::ClampConvertFToSINTEL(inst) => InstEncoding::encode(inst, writer),
             Self::RoundFToTF32INTEL(inst) => InstEncoding::encode(inst, writer),
             Self::MaskedGatherINTEL(inst) => InstEncoding::encode(inst, writer),
             Self::MaskedScatterINTEL(inst) => InstEncoding::encode(inst, writer),
@@ -6648,6 +6758,63 @@ impl InstEncoding for CoreInstSet {
                 }
                 5159u16 => {
                     Self::FreezeKHR(<OpFreezeKHR as InstEncoding>::decode(reader)?)
+                }
+                5193u16 => {
+                    Self::GetInstanceCustomIndexAtLevelAMDX(
+                        <OpGetInstanceCustomIndexAtLevelAMDX as InstEncoding>::decode(
+                            reader,
+                        )?,
+                    )
+                }
+                5194u16 => {
+                    Self::GetInstanceIdAtLevelAMDX(
+                        <OpGetInstanceIdAtLevelAMDX as InstEncoding>::decode(reader)?,
+                    )
+                }
+                5195u16 => {
+                    Self::GetObjectToWorldAtLevelAMDX(
+                        <OpGetObjectToWorldAtLevelAMDX as InstEncoding>::decode(reader)?,
+                    )
+                }
+                5196u16 => {
+                    Self::GetWorldToObjectAtLevelAMDX(
+                        <OpGetWorldToObjectAtLevelAMDX as InstEncoding>::decode(reader)?,
+                    )
+                }
+                5197u16 => {
+                    Self::RayQueryGetIntersectionInstanceLevelAMDX(
+                        <OpRayQueryGetIntersectionInstanceLevelAMDX as InstEncoding>::decode(
+                            reader,
+                        )?,
+                    )
+                }
+                5198u16 => {
+                    Self::RayQueryGetIntersectionInstanceCustomIndexAtLevelAMDX(
+                        <OpRayQueryGetIntersectionInstanceCustomIndexAtLevelAMDX as InstEncoding>::decode(
+                            reader,
+                        )?,
+                    )
+                }
+                5199u16 => {
+                    Self::RayQueryGetIntersectionInstanceIdAtLevelAMDX(
+                        <OpRayQueryGetIntersectionInstanceIdAtLevelAMDX as InstEncoding>::decode(
+                            reader,
+                        )?,
+                    )
+                }
+                5200u16 => {
+                    Self::RayQueryGetIntersectionObjectToWorldAtLevelAMDX(
+                        <OpRayQueryGetIntersectionObjectToWorldAtLevelAMDX as InstEncoding>::decode(
+                            reader,
+                        )?,
+                    )
+                }
+                5201u16 => {
+                    Self::RayQueryGetIntersectionWorldToObjectAtLevelAMDX(
+                        <OpRayQueryGetIntersectionWorldToObjectAtLevelAMDX as InstEncoding>::decode(
+                            reader,
+                        )?,
+                    )
                 }
                 5249u16 => {
                     Self::HitObjectRecordHitMotionNV(
@@ -8930,6 +9097,23 @@ impl InstEncoding for CoreInstSet {
                         <OpTypeTaskSequenceALTERA as InstEncoding>::decode(reader)?,
                     )
                 }
+                6208u16 => {
+                    Self::SubgroupBitcastShuffleINTEL(
+                        <OpSubgroupBitcastShuffleINTEL as InstEncoding>::decode(reader)?,
+                    )
+                }
+                6217u16 => {
+                    Self::StochasticRoundFToFINTEL(
+                        <OpStochasticRoundFToFINTEL as InstEncoding>::decode(reader)?,
+                    )
+                }
+                6219u16 => {
+                    Self::ClampStochasticRoundFToSINTEL(
+                        <OpClampStochasticRoundFToSINTEL as InstEncoding>::decode(
+                            reader,
+                        )?,
+                    )
+                }
                 6221u16 => {
                     Self::SubgroupBlockPrefetchINTEL(
                         <OpSubgroupBlockPrefetchINTEL as InstEncoding>::decode(reader)?,
@@ -9032,6 +9216,9 @@ impl InstEncoding for CoreInstSet {
                         <OpPredicatedStoreINTEL as InstEncoding>::decode(reader)?,
                     )
                 }
+                6267u16 => {
+                    Self::PauseINTEL(<OpPauseINTEL as InstEncoding>::decode(reader)?)
+                }
                 6401u16 => {
                     Self::GroupIMulKHR(<OpGroupIMulKHR as InstEncoding>::decode(reader)?)
                 }
@@ -9066,6 +9253,11 @@ impl InstEncoding for CoreInstSet {
                 6408u16 => {
                     Self::GroupLogicalXorKHR(
                         <OpGroupLogicalXorKHR as InstEncoding>::decode(reader)?,
+                    )
+                }
+                6424u16 => {
+                    Self::ClampConvertFToSINTEL(
+                        <OpClampConvertFToSINTEL as InstEncoding>::decode(reader)?,
                     )
                 }
                 6426u16 => {
@@ -9580,6 +9772,25 @@ impl InstEncoding for CoreInstSet {
             Self::SpecConstantDataKHR(inst) => InstEncoding::dis_fmt(inst, f, ctx),
             Self::PoisonKHR(inst) => InstEncoding::dis_fmt(inst, f, ctx),
             Self::FreezeKHR(inst) => InstEncoding::dis_fmt(inst, f, ctx),
+            Self::GetInstanceCustomIndexAtLevelAMDX(inst) => InstEncoding::dis_fmt(inst, f, ctx),
+            Self::GetInstanceIdAtLevelAMDX(inst) => InstEncoding::dis_fmt(inst, f, ctx),
+            Self::GetObjectToWorldAtLevelAMDX(inst) => InstEncoding::dis_fmt(inst, f, ctx),
+            Self::GetWorldToObjectAtLevelAMDX(inst) => InstEncoding::dis_fmt(inst, f, ctx),
+            Self::RayQueryGetIntersectionInstanceLevelAMDX(inst) => {
+                InstEncoding::dis_fmt(inst, f, ctx)
+            }
+            Self::RayQueryGetIntersectionInstanceCustomIndexAtLevelAMDX(inst) => {
+                InstEncoding::dis_fmt(inst, f, ctx)
+            }
+            Self::RayQueryGetIntersectionInstanceIdAtLevelAMDX(inst) => {
+                InstEncoding::dis_fmt(inst, f, ctx)
+            }
+            Self::RayQueryGetIntersectionObjectToWorldAtLevelAMDX(inst) => {
+                InstEncoding::dis_fmt(inst, f, ctx)
+            }
+            Self::RayQueryGetIntersectionWorldToObjectAtLevelAMDX(inst) => {
+                InstEncoding::dis_fmt(inst, f, ctx)
+            }
             Self::HitObjectRecordHitMotionNV(inst) => InstEncoding::dis_fmt(inst, f, ctx),
             Self::HitObjectRecordHitWithIndexMotionNV(inst) => InstEncoding::dis_fmt(inst, f, ctx),
             Self::HitObjectRecordMissMotionNV(inst) => InstEncoding::dis_fmt(inst, f, ctx),
@@ -10201,6 +10412,9 @@ impl InstEncoding for CoreInstSet {
             Self::TaskSequenceGetALTERA(inst) => InstEncoding::dis_fmt(inst, f, ctx),
             Self::TaskSequenceReleaseALTERA(inst) => InstEncoding::dis_fmt(inst, f, ctx),
             Self::TypeTaskSequenceALTERA(inst) => InstEncoding::dis_fmt(inst, f, ctx),
+            Self::SubgroupBitcastShuffleINTEL(inst) => InstEncoding::dis_fmt(inst, f, ctx),
+            Self::StochasticRoundFToFINTEL(inst) => InstEncoding::dis_fmt(inst, f, ctx),
+            Self::ClampStochasticRoundFToSINTEL(inst) => InstEncoding::dis_fmt(inst, f, ctx),
             Self::SubgroupBlockPrefetchINTEL(inst) => InstEncoding::dis_fmt(inst, f, ctx),
             Self::Subgroup2DBlockLoadINTEL(inst) => InstEncoding::dis_fmt(inst, f, ctx),
             Self::Subgroup2DBlockLoadTransformINTEL(inst) => InstEncoding::dis_fmt(inst, f, ctx),
@@ -10221,6 +10435,7 @@ impl InstEncoding for CoreInstSet {
             Self::ConditionalCopyObjectINTEL(inst) => InstEncoding::dis_fmt(inst, f, ctx),
             Self::PredicatedLoadINTEL(inst) => InstEncoding::dis_fmt(inst, f, ctx),
             Self::PredicatedStoreINTEL(inst) => InstEncoding::dis_fmt(inst, f, ctx),
+            Self::PauseINTEL(inst) => InstEncoding::dis_fmt(inst, f, ctx),
             Self::GroupIMulKHR(inst) => InstEncoding::dis_fmt(inst, f, ctx),
             Self::GroupFMulKHR(inst) => InstEncoding::dis_fmt(inst, f, ctx),
             Self::GroupBitwiseAndKHR(inst) => InstEncoding::dis_fmt(inst, f, ctx),
@@ -10229,6 +10444,7 @@ impl InstEncoding for CoreInstSet {
             Self::GroupLogicalAndKHR(inst) => InstEncoding::dis_fmt(inst, f, ctx),
             Self::GroupLogicalOrKHR(inst) => InstEncoding::dis_fmt(inst, f, ctx),
             Self::GroupLogicalXorKHR(inst) => InstEncoding::dis_fmt(inst, f, ctx),
+            Self::ClampConvertFToSINTEL(inst) => InstEncoding::dis_fmt(inst, f, ctx),
             Self::RoundFToTF32INTEL(inst) => InstEncoding::dis_fmt(inst, f, ctx),
             Self::MaskedGatherINTEL(inst) => InstEncoding::dis_fmt(inst, f, ctx),
             Self::MaskedScatterINTEL(inst) => InstEncoding::dis_fmt(inst, f, ctx),
@@ -12486,6 +12702,51 @@ impl From<OpFreezeKHR> for CoreInstSet {
         Self::FreezeKHR(inst)
     }
 }
+impl From<OpGetInstanceCustomIndexAtLevelAMDX> for CoreInstSet {
+    fn from(inst: OpGetInstanceCustomIndexAtLevelAMDX) -> Self {
+        Self::GetInstanceCustomIndexAtLevelAMDX(inst)
+    }
+}
+impl From<OpGetInstanceIdAtLevelAMDX> for CoreInstSet {
+    fn from(inst: OpGetInstanceIdAtLevelAMDX) -> Self {
+        Self::GetInstanceIdAtLevelAMDX(inst)
+    }
+}
+impl From<OpGetObjectToWorldAtLevelAMDX> for CoreInstSet {
+    fn from(inst: OpGetObjectToWorldAtLevelAMDX) -> Self {
+        Self::GetObjectToWorldAtLevelAMDX(inst)
+    }
+}
+impl From<OpGetWorldToObjectAtLevelAMDX> for CoreInstSet {
+    fn from(inst: OpGetWorldToObjectAtLevelAMDX) -> Self {
+        Self::GetWorldToObjectAtLevelAMDX(inst)
+    }
+}
+impl From<OpRayQueryGetIntersectionInstanceLevelAMDX> for CoreInstSet {
+    fn from(inst: OpRayQueryGetIntersectionInstanceLevelAMDX) -> Self {
+        Self::RayQueryGetIntersectionInstanceLevelAMDX(inst)
+    }
+}
+impl From<OpRayQueryGetIntersectionInstanceCustomIndexAtLevelAMDX> for CoreInstSet {
+    fn from(inst: OpRayQueryGetIntersectionInstanceCustomIndexAtLevelAMDX) -> Self {
+        Self::RayQueryGetIntersectionInstanceCustomIndexAtLevelAMDX(inst)
+    }
+}
+impl From<OpRayQueryGetIntersectionInstanceIdAtLevelAMDX> for CoreInstSet {
+    fn from(inst: OpRayQueryGetIntersectionInstanceIdAtLevelAMDX) -> Self {
+        Self::RayQueryGetIntersectionInstanceIdAtLevelAMDX(inst)
+    }
+}
+impl From<OpRayQueryGetIntersectionObjectToWorldAtLevelAMDX> for CoreInstSet {
+    fn from(inst: OpRayQueryGetIntersectionObjectToWorldAtLevelAMDX) -> Self {
+        Self::RayQueryGetIntersectionObjectToWorldAtLevelAMDX(inst)
+    }
+}
+impl From<OpRayQueryGetIntersectionWorldToObjectAtLevelAMDX> for CoreInstSet {
+    fn from(inst: OpRayQueryGetIntersectionWorldToObjectAtLevelAMDX) -> Self {
+        Self::RayQueryGetIntersectionWorldToObjectAtLevelAMDX(inst)
+    }
+}
 impl From<OpHitObjectRecordHitMotionNV> for CoreInstSet {
     fn from(inst: OpHitObjectRecordHitMotionNV) -> Self {
         Self::HitObjectRecordHitMotionNV(inst)
@@ -14451,6 +14712,21 @@ impl From<OpTypeTaskSequenceALTERA> for CoreInstSet {
         Self::TypeTaskSequenceALTERA(inst)
     }
 }
+impl From<OpSubgroupBitcastShuffleINTEL> for CoreInstSet {
+    fn from(inst: OpSubgroupBitcastShuffleINTEL) -> Self {
+        Self::SubgroupBitcastShuffleINTEL(inst)
+    }
+}
+impl From<OpStochasticRoundFToFINTEL> for CoreInstSet {
+    fn from(inst: OpStochasticRoundFToFINTEL) -> Self {
+        Self::StochasticRoundFToFINTEL(inst)
+    }
+}
+impl From<OpClampStochasticRoundFToSINTEL> for CoreInstSet {
+    fn from(inst: OpClampStochasticRoundFToSINTEL) -> Self {
+        Self::ClampStochasticRoundFToSINTEL(inst)
+    }
+}
 impl From<OpSubgroupBlockPrefetchINTEL> for CoreInstSet {
     fn from(inst: OpSubgroupBlockPrefetchINTEL) -> Self {
         Self::SubgroupBlockPrefetchINTEL(inst)
@@ -14541,6 +14817,11 @@ impl From<OpPredicatedStoreINTEL> for CoreInstSet {
         Self::PredicatedStoreINTEL(inst)
     }
 }
+impl From<OpPauseINTEL> for CoreInstSet {
+    fn from(inst: OpPauseINTEL) -> Self {
+        Self::PauseINTEL(inst)
+    }
+}
 impl From<OpGroupIMulKHR> for CoreInstSet {
     fn from(inst: OpGroupIMulKHR) -> Self {
         Self::GroupIMulKHR(inst)
@@ -14579,6 +14860,11 @@ impl From<OpGroupLogicalOrKHR> for CoreInstSet {
 impl From<OpGroupLogicalXorKHR> for CoreInstSet {
     fn from(inst: OpGroupLogicalXorKHR) -> Self {
         Self::GroupLogicalXorKHR(inst)
+    }
+}
+impl From<OpClampConvertFToSINTEL> for CoreInstSet {
+    fn from(inst: OpClampConvertFToSINTEL) -> Self {
+        Self::ClampConvertFToSINTEL(inst)
     }
 }
 impl From<OpRoundFToTF32INTEL> for CoreInstSet {

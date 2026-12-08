@@ -1640,7 +1640,7 @@ pub const OP_GENERIC_PTR_MEM_SEMANTICS: InstMeta = InstMeta {
             quantifier: Quantifier::One,
         },
     ],
-    capabilities: &[&Capability::Kernel],
+    capabilities: &[&Capability::GenericPointer],
     extensions: &[],
     version: Some("1.0"),
     last_version: None,
@@ -3211,7 +3211,7 @@ pub const OP_PTR_CAST_TO_GENERIC: InstMeta = InstMeta {
             quantifier: Quantifier::One,
         },
     ],
-    capabilities: &[&Capability::Kernel],
+    capabilities: &[&Capability::GenericPointer],
     extensions: &[],
     version: Some("1.0"),
     last_version: None,
@@ -3239,7 +3239,7 @@ pub const OP_GENERIC_CAST_TO_PTR: InstMeta = InstMeta {
             quantifier: Quantifier::One,
         },
     ],
-    capabilities: &[&Capability::Kernel],
+    capabilities: &[&Capability::GenericPointer],
     extensions: &[],
     version: Some("1.0"),
     last_version: None,
@@ -3272,7 +3272,7 @@ pub const OP_GENERIC_CAST_TO_PTR_EXPLICIT: InstMeta = InstMeta {
             quantifier: Quantifier::One,
         },
     ],
-    capabilities: &[&Capability::Kernel],
+    capabilities: &[&Capability::GenericPointer],
     extensions: &[],
     version: Some("1.0"),
     last_version: None,
@@ -14652,6 +14652,303 @@ pub const OP_FREEZE_KHR: InstMeta = InstMeta {
     aliases: &[],
     provisional: true,
 };
+pub const OP_GET_INSTANCE_CUSTOM_INDEX_AT_LEVEL_AMDX: InstMeta = InstMeta {
+    opname: "OpGetInstanceCustomIndexAtLevelAMDX",
+    class: Some(&PRINTING_CLASS_RESERVED),
+    opcode: 5193u16,
+    operands: &[
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_RESULT_TYPE,
+            name: None,
+            quantifier: Quantifier::One,
+        },
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_RESULT,
+            name: None,
+            quantifier: Quantifier::One,
+        },
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_REF,
+            name: Some("Level"),
+            quantifier: Quantifier::One,
+        },
+    ],
+    capabilities: &[&Capability::RayTracingMultiLevelAccelerationStructureAMDX],
+    extensions: &[],
+    version: Some("None"),
+    last_version: None,
+    aliases: &[],
+    provisional: true,
+};
+pub const OP_GET_INSTANCE_ID_AT_LEVEL_AMDX: InstMeta = InstMeta {
+    opname: "OpGetInstanceIdAtLevelAMDX",
+    class: Some(&PRINTING_CLASS_RESERVED),
+    opcode: 5194u16,
+    operands: &[
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_RESULT_TYPE,
+            name: None,
+            quantifier: Quantifier::One,
+        },
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_RESULT,
+            name: None,
+            quantifier: Quantifier::One,
+        },
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_REF,
+            name: Some("Level"),
+            quantifier: Quantifier::One,
+        },
+    ],
+    capabilities: &[&Capability::RayTracingMultiLevelAccelerationStructureAMDX],
+    extensions: &[],
+    version: Some("None"),
+    last_version: None,
+    aliases: &[],
+    provisional: true,
+};
+pub const OP_GET_OBJECT_TO_WORLD_AT_LEVEL_AMDX: InstMeta = InstMeta {
+    opname: "OpGetObjectToWorldAtLevelAMDX",
+    class: Some(&PRINTING_CLASS_RESERVED),
+    opcode: 5195u16,
+    operands: &[
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_RESULT_TYPE,
+            name: None,
+            quantifier: Quantifier::One,
+        },
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_RESULT,
+            name: None,
+            quantifier: Quantifier::One,
+        },
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_REF,
+            name: Some("Level"),
+            quantifier: Quantifier::One,
+        },
+    ],
+    capabilities: &[&Capability::RayTracingMultiLevelAccelerationStructureAMDX],
+    extensions: &[],
+    version: Some("None"),
+    last_version: None,
+    aliases: &[],
+    provisional: true,
+};
+pub const OP_GET_WORLD_TO_OBJECT_AT_LEVEL_AMDX: InstMeta = InstMeta {
+    opname: "OpGetWorldToObjectAtLevelAMDX",
+    class: Some(&PRINTING_CLASS_RESERVED),
+    opcode: 5196u16,
+    operands: &[
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_RESULT_TYPE,
+            name: None,
+            quantifier: Quantifier::One,
+        },
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_RESULT,
+            name: None,
+            quantifier: Quantifier::One,
+        },
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_REF,
+            name: Some("Level"),
+            quantifier: Quantifier::One,
+        },
+    ],
+    capabilities: &[&Capability::RayTracingMultiLevelAccelerationStructureAMDX],
+    extensions: &[],
+    version: Some("None"),
+    last_version: None,
+    aliases: &[],
+    provisional: true,
+};
+pub const OP_RAY_QUERY_GET_INTERSECTION_INSTANCE_LEVEL_AMDX: InstMeta = InstMeta {
+    opname: "OpRayQueryGetIntersectionInstanceLevelAMDX",
+    class: Some(&PRINTING_CLASS_RESERVED),
+    opcode: 5197u16,
+    operands: &[
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_RESULT_TYPE,
+            name: None,
+            quantifier: Quantifier::One,
+        },
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_RESULT,
+            name: None,
+            quantifier: Quantifier::One,
+        },
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_REF,
+            name: Some("Ray Query"),
+            quantifier: Quantifier::One,
+        },
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_REF,
+            name: Some("Intersection"),
+            quantifier: Quantifier::One,
+        },
+    ],
+    capabilities: &[&Capability::RayQueryMultiLevelAccelerationStructureAMDX],
+    extensions: &[],
+    version: Some("None"),
+    last_version: None,
+    aliases: &[],
+    provisional: true,
+};
+pub const OP_RAY_QUERY_GET_INTERSECTION_INSTANCE_CUSTOM_INDEX_AT_LEVEL_AMDX: InstMeta = InstMeta {
+    opname: "OpRayQueryGetIntersectionInstanceCustomIndexAtLevelAMDX",
+    class: Some(&PRINTING_CLASS_RESERVED),
+    opcode: 5198u16,
+    operands: &[
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_RESULT_TYPE,
+            name: None,
+            quantifier: Quantifier::One,
+        },
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_RESULT,
+            name: None,
+            quantifier: Quantifier::One,
+        },
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_REF,
+            name: Some("Ray Query"),
+            quantifier: Quantifier::One,
+        },
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_REF,
+            name: Some("Intersection"),
+            quantifier: Quantifier::One,
+        },
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_REF,
+            name: Some("Level"),
+            quantifier: Quantifier::One,
+        },
+    ],
+    capabilities: &[&Capability::RayQueryMultiLevelAccelerationStructureAMDX],
+    extensions: &[],
+    version: Some("None"),
+    last_version: None,
+    aliases: &[],
+    provisional: true,
+};
+pub const OP_RAY_QUERY_GET_INTERSECTION_INSTANCE_ID_AT_LEVEL_AMDX: InstMeta = InstMeta {
+    opname: "OpRayQueryGetIntersectionInstanceIdAtLevelAMDX",
+    class: Some(&PRINTING_CLASS_RESERVED),
+    opcode: 5199u16,
+    operands: &[
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_RESULT_TYPE,
+            name: None,
+            quantifier: Quantifier::One,
+        },
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_RESULT,
+            name: None,
+            quantifier: Quantifier::One,
+        },
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_REF,
+            name: Some("Ray Query"),
+            quantifier: Quantifier::One,
+        },
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_REF,
+            name: Some("Intersection"),
+            quantifier: Quantifier::One,
+        },
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_REF,
+            name: Some("Level"),
+            quantifier: Quantifier::One,
+        },
+    ],
+    capabilities: &[&Capability::RayQueryMultiLevelAccelerationStructureAMDX],
+    extensions: &[],
+    version: Some("None"),
+    last_version: None,
+    aliases: &[],
+    provisional: true,
+};
+pub const OP_RAY_QUERY_GET_INTERSECTION_OBJECT_TO_WORLD_AT_LEVEL_AMDX: InstMeta = InstMeta {
+    opname: "OpRayQueryGetIntersectionObjectToWorldAtLevelAMDX",
+    class: Some(&PRINTING_CLASS_RESERVED),
+    opcode: 5200u16,
+    operands: &[
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_RESULT_TYPE,
+            name: None,
+            quantifier: Quantifier::One,
+        },
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_RESULT,
+            name: None,
+            quantifier: Quantifier::One,
+        },
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_REF,
+            name: Some("Ray Query"),
+            quantifier: Quantifier::One,
+        },
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_REF,
+            name: Some("Intersection"),
+            quantifier: Quantifier::One,
+        },
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_REF,
+            name: Some("Level"),
+            quantifier: Quantifier::One,
+        },
+    ],
+    capabilities: &[&Capability::RayQueryMultiLevelAccelerationStructureAMDX],
+    extensions: &[],
+    version: Some("None"),
+    last_version: None,
+    aliases: &[],
+    provisional: true,
+};
+pub const OP_RAY_QUERY_GET_INTERSECTION_WORLD_TO_OBJECT_AT_LEVEL_AMDX: InstMeta = InstMeta {
+    opname: "OpRayQueryGetIntersectionWorldToObjectAtLevelAMDX",
+    class: Some(&PRINTING_CLASS_RESERVED),
+    opcode: 5201u16,
+    operands: &[
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_RESULT_TYPE,
+            name: None,
+            quantifier: Quantifier::One,
+        },
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_RESULT,
+            name: None,
+            quantifier: Quantifier::One,
+        },
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_REF,
+            name: Some("Ray Query"),
+            quantifier: Quantifier::One,
+        },
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_REF,
+            name: Some("Intersection"),
+            quantifier: Quantifier::One,
+        },
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_REF,
+            name: Some("Level"),
+            quantifier: Quantifier::One,
+        },
+    ],
+    capabilities: &[&Capability::RayQueryMultiLevelAccelerationStructureAMDX],
+    extensions: &[],
+    version: Some("None"),
+    last_version: None,
+    aliases: &[],
+    provisional: true,
+};
 pub const OP_HIT_OBJECT_RECORD_HIT_MOTION_NV: InstMeta = InstMeta {
     opname: "OpHitObjectRecordHitMotionNV",
     class: Some(&PRINTING_CLASS_RESERVED),
@@ -14728,10 +15025,7 @@ pub const OP_HIT_OBJECT_RECORD_HIT_MOTION_NV: InstMeta = InstMeta {
             quantifier: Quantifier::One,
         },
     ],
-    capabilities: &[
-        &Capability::ShaderInvocationReorderNV,
-        &Capability::RayTracingMotionBlurNV,
-    ],
+    capabilities: &[&Capability::ShaderInvocationReorderNV],
     extensions: &[],
     version: Some("None"),
     last_version: None,
@@ -14809,10 +15103,7 @@ pub const OP_HIT_OBJECT_RECORD_HIT_WITH_INDEX_MOTION_NV: InstMeta = InstMeta {
             quantifier: Quantifier::One,
         },
     ],
-    capabilities: &[
-        &Capability::ShaderInvocationReorderNV,
-        &Capability::RayTracingMotionBlurNV,
-    ],
+    capabilities: &[&Capability::ShaderInvocationReorderNV],
     extensions: &[],
     version: Some("None"),
     last_version: None,
@@ -14860,10 +15151,7 @@ pub const OP_HIT_OBJECT_RECORD_MISS_MOTION_NV: InstMeta = InstMeta {
             quantifier: Quantifier::One,
         },
     ],
-    capabilities: &[
-        &Capability::ShaderInvocationReorderNV,
-        &Capability::RayTracingMotionBlurNV,
-    ],
+    capabilities: &[&Capability::ShaderInvocationReorderNV],
     extensions: &[],
     version: Some("None"),
     last_version: None,
@@ -15053,10 +15341,7 @@ pub const OP_HIT_OBJECT_TRACE_RAY_MOTION_NV: InstMeta = InstMeta {
             quantifier: Quantifier::One,
         },
     ],
-    capabilities: &[
-        &Capability::ShaderInvocationReorderNV,
-        &Capability::RayTracingMotionBlurNV,
-    ],
+    capabilities: &[&Capability::ShaderInvocationReorderNV],
     extensions: &[],
     version: Some("None"),
     last_version: None,
@@ -16639,10 +16924,7 @@ pub const OP_HIT_OBJECT_RECORD_MISS_MOTION_EXT: InstMeta = InstMeta {
             quantifier: Quantifier::One,
         },
     ],
-    capabilities: &[
-        &Capability::ShaderInvocationReorderEXT,
-        &Capability::RayTracingMotionBlurNV,
-    ],
+    capabilities: &[&Capability::ShaderInvocationReorderEXT],
     extensions: &[],
     version: Some("None"),
     last_version: None,
@@ -16925,10 +17207,7 @@ pub const OP_HIT_OBJECT_TRACE_MOTION_REORDER_EXECUTE_EXT: InstMeta = InstMeta {
             quantifier: Quantifier::ZeroOrOne,
         },
     ],
-    capabilities: &[
-        &Capability::ShaderInvocationReorderEXT,
-        &Capability::RayTracingMotionBlurNV,
-    ],
+    capabilities: &[&Capability::ShaderInvocationReorderEXT],
     extensions: &[],
     version: Some("None"),
     last_version: None,
@@ -17146,10 +17425,7 @@ pub const OP_HIT_OBJECT_TRACE_RAY_MOTION_EXT: InstMeta = InstMeta {
             quantifier: Quantifier::One,
         },
     ],
-    capabilities: &[
-        &Capability::ShaderInvocationReorderEXT,
-        &Capability::RayTracingMotionBlurNV,
-    ],
+    capabilities: &[&Capability::ShaderInvocationReorderEXT],
     extensions: &[],
     version: Some("None"),
     last_version: None,
@@ -17216,10 +17492,7 @@ pub const OP_HIT_OBJECT_GET_CURRENT_TIME_EXT: InstMeta = InstMeta {
             quantifier: Quantifier::One,
         },
     ],
-    capabilities: &[
-        &Capability::ShaderInvocationReorderEXT,
-        &Capability::RayTracingMotionBlurNV,
-    ],
+    capabilities: &[&Capability::ShaderInvocationReorderEXT],
     extensions: &[],
     version: Some("None"),
     last_version: None,
@@ -26946,22 +27219,15 @@ pub const OP_LOOP_CONTROL_INTEL: InstMeta = InstMeta {
 };
 pub const OP_ALIAS_DOMAIN_DECL_INTEL: InstMeta = InstMeta {
     opname: "OpAliasDomainDeclINTEL",
-    class: Some(&PRINTING_CLASS_EXCLUDE),
+    class: Some(&PRINTING_CLASS_ANNOTATION),
     opcode: 5911u16,
-    operands: &[
-        OperandSpecMeta {
-            kind: &OPERAND_KIND_ID_RESULT,
-            name: None,
-            quantifier: Quantifier::One,
-        },
-        OperandSpecMeta {
-            kind: &OPERAND_KIND_ID_REF,
-            name: Some("Name"),
-            quantifier: Quantifier::ZeroOrOne,
-        },
-    ],
+    operands: &[OperandSpecMeta {
+        kind: &OPERAND_KIND_ID_RESULT,
+        name: None,
+        quantifier: Quantifier::One,
+    }],
     capabilities: &[&Capability::MemoryAccessAliasingINTEL],
-    extensions: &[EXTENSION_SPV_INTEL_MEMORY_ACCESS_ALIASING],
+    extensions: &[],
     version: Some("None"),
     last_version: None,
     aliases: &[],
@@ -26969,7 +27235,7 @@ pub const OP_ALIAS_DOMAIN_DECL_INTEL: InstMeta = InstMeta {
 };
 pub const OP_ALIAS_SCOPE_DECL_INTEL: InstMeta = InstMeta {
     opname: "OpAliasScopeDeclINTEL",
-    class: Some(&PRINTING_CLASS_EXCLUDE),
+    class: Some(&PRINTING_CLASS_ANNOTATION),
     opcode: 5912u16,
     operands: &[
         OperandSpecMeta {
@@ -26982,14 +27248,9 @@ pub const OP_ALIAS_SCOPE_DECL_INTEL: InstMeta = InstMeta {
             name: Some("Alias Domain"),
             quantifier: Quantifier::One,
         },
-        OperandSpecMeta {
-            kind: &OPERAND_KIND_ID_REF,
-            name: Some("Name"),
-            quantifier: Quantifier::ZeroOrOne,
-        },
     ],
     capabilities: &[&Capability::MemoryAccessAliasingINTEL],
-    extensions: &[EXTENSION_SPV_INTEL_MEMORY_ACCESS_ALIASING],
+    extensions: &[],
     version: Some("None"),
     last_version: None,
     aliases: &[],
@@ -26997,7 +27258,7 @@ pub const OP_ALIAS_SCOPE_DECL_INTEL: InstMeta = InstMeta {
 };
 pub const OP_ALIAS_SCOPE_LIST_DECL_INTEL: InstMeta = InstMeta {
     opname: "OpAliasScopeListDeclINTEL",
-    class: Some(&PRINTING_CLASS_EXCLUDE),
+    class: Some(&PRINTING_CLASS_ANNOTATION),
     opcode: 5913u16,
     operands: &[
         OperandSpecMeta {
@@ -27012,7 +27273,7 @@ pub const OP_ALIAS_SCOPE_LIST_DECL_INTEL: InstMeta = InstMeta {
         },
     ],
     capabilities: &[&Capability::MemoryAccessAliasingINTEL],
-    extensions: &[EXTENSION_SPV_INTEL_MEMORY_ACCESS_ALIASING],
+    extensions: &[],
     version: Some("None"),
     last_version: None,
     aliases: &[],
@@ -28694,6 +28955,110 @@ pub const OP_TYPE_TASK_SEQUENCE_ALTERA: InstMeta = InstMeta {
     aliases: &["OpTypeTaskSequenceINTEL"],
     provisional: false,
 };
+pub const OP_SUBGROUP_BITCAST_SHUFFLE_INTEL: InstMeta = InstMeta {
+    opname: "OpSubgroupBitcastShuffleINTEL",
+    class: Some(&PRINTING_CLASS_GROUP),
+    opcode: 6208u16,
+    operands: &[
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_RESULT_TYPE,
+            name: None,
+            quantifier: Quantifier::One,
+        },
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_RESULT,
+            name: None,
+            quantifier: Quantifier::One,
+        },
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_REF,
+            name: Some("Operand"),
+            quantifier: Quantifier::One,
+        },
+    ],
+    capabilities: &[&Capability::SubgroupBitcastShuffleINTEL],
+    extensions: &[],
+    version: Some("None"),
+    last_version: None,
+    aliases: &[],
+    provisional: false,
+};
+pub const OP_STOCHASTIC_ROUND_F_TO_FINTEL: InstMeta = InstMeta {
+    opname: "OpStochasticRoundFToFINTEL",
+    class: Some(&PRINTING_CLASS_CONVERSION),
+    opcode: 6217u16,
+    operands: &[
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_RESULT_TYPE,
+            name: None,
+            quantifier: Quantifier::One,
+        },
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_RESULT,
+            name: None,
+            quantifier: Quantifier::One,
+        },
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_REF,
+            name: Some("Value"),
+            quantifier: Quantifier::One,
+        },
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_REF,
+            name: Some("Seed"),
+            quantifier: Quantifier::One,
+        },
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_REF,
+            name: Some("Next Seed"),
+            quantifier: Quantifier::ZeroOrOne,
+        },
+    ],
+    capabilities: &[&Capability::FloatConversionsFToFINTEL],
+    extensions: &[],
+    version: Some("None"),
+    last_version: None,
+    aliases: &[],
+    provisional: false,
+};
+pub const OP_CLAMP_STOCHASTIC_ROUND_F_TO_SINTEL: InstMeta = InstMeta {
+    opname: "OpClampStochasticRoundFToSINTEL",
+    class: Some(&PRINTING_CLASS_CONVERSION),
+    opcode: 6219u16,
+    operands: &[
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_RESULT_TYPE,
+            name: None,
+            quantifier: Quantifier::One,
+        },
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_RESULT,
+            name: None,
+            quantifier: Quantifier::One,
+        },
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_REF,
+            name: Some("Value"),
+            quantifier: Quantifier::One,
+        },
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_REF,
+            name: Some("Seed"),
+            quantifier: Quantifier::One,
+        },
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_REF,
+            name: Some("Next Seed"),
+            quantifier: Quantifier::ZeroOrOne,
+        },
+    ],
+    capabilities: &[&Capability::FloatConversionsFToSINTEL],
+    extensions: &[],
+    version: Some("None"),
+    last_version: None,
+    aliases: &[],
+    provisional: false,
+};
 pub const OP_SUBGROUP_BLOCK_PREFETCH_INTEL: InstMeta = InstMeta {
     opname: "OpSubgroupBlockPrefetchINTEL",
     class: Some(&PRINTING_CLASS_GROUP),
@@ -29448,6 +29813,22 @@ pub const OP_PREDICATED_STORE_INTEL: InstMeta = InstMeta {
     aliases: &[],
     provisional: false,
 };
+pub const OP_PAUSE_INTEL: InstMeta = InstMeta {
+    opname: "OpPauseINTEL",
+    class: Some(&PRINTING_CLASS_MISCELLANEOUS),
+    opcode: 6267u16,
+    operands: &[OperandSpecMeta {
+        kind: &OPERAND_KIND_ID_REF,
+        name: Some("Clocks"),
+        quantifier: Quantifier::One,
+    }],
+    capabilities: &[&Capability::PauseINTEL],
+    extensions: &[],
+    version: Some("None"),
+    last_version: None,
+    aliases: &[],
+    provisional: false,
+};
 pub const OP_GROUP_I_MUL_KHR: InstMeta = InstMeta {
     opname: "OpGroupIMulKHR",
     class: Some(&PRINTING_CLASS_GROUP),
@@ -29746,6 +30127,34 @@ pub const OP_GROUP_LOGICAL_XOR_KHR: InstMeta = InstMeta {
         },
     ],
     capabilities: &[&Capability::GroupUniformArithmeticKHR],
+    extensions: &[],
+    version: Some("None"),
+    last_version: None,
+    aliases: &[],
+    provisional: false,
+};
+pub const OP_CLAMP_CONVERT_F_TO_SINTEL: InstMeta = InstMeta {
+    opname: "OpClampConvertFToSINTEL",
+    class: Some(&PRINTING_CLASS_CONVERSION),
+    opcode: 6424u16,
+    operands: &[
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_RESULT_TYPE,
+            name: None,
+            quantifier: Quantifier::One,
+        },
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_RESULT,
+            name: None,
+            quantifier: Quantifier::One,
+        },
+        OperandSpecMeta {
+            kind: &OPERAND_KIND_ID_REF,
+            name: Some("Value"),
+            quantifier: Quantifier::One,
+        },
+    ],
+    capabilities: &[&Capability::FloatConversionsFToSINTEL],
     extensions: &[],
     version: Some("None"),
     last_version: None,

@@ -28128,6 +28128,546 @@ impl InstEncoding for OpFreezeKHR {
     }
 }
 #[derive(Clone, Debug, Eq, PartialEq, Hash)]
+pub struct OpGetInstanceCustomIndexAtLevelAMDX {
+    pub id_result_type: IdResultType,
+    pub id_result: IdResult,
+    pub level: IdRef,
+}
+impl Inst for OpGetInstanceCustomIndexAtLevelAMDX {
+    const META: &InstMeta = &OP_GET_INSTANCE_CUSTOM_INDEX_AT_LEVEL_AMDX;
+}
+impl InstEncoding for OpGetInstanceCustomIndexAtLevelAMDX {
+    type IdResult = IdResult;
+    type IdResultType = IdResultType;
+    fn id_result(&self) -> Self::IdResult {
+        self.id_result
+    }
+    fn id_result_type(&self) -> Self::IdResultType {
+        self.id_result_type
+    }
+    fn encode(&self, writer: &mut impl WordWriter) {
+        profiling::function_scope!();
+        let len = 1
+            + OperandEncoding::word_len(&self.id_result_type)
+            + OperandEncoding::word_len(&self.id_result)
+            + OperandEncoding::word_len(&self.level);
+        writer.write_op(Self::META.opcode, len);
+        OperandEncoding::encode(&self.id_result_type, &mut *writer);
+        OperandEncoding::encode(&self.id_result, &mut *writer);
+        OperandEncoding::encode(&self.level, &mut *writer);
+    }
+    fn decode(reader: InstReader<'_>) -> Result<Self, DecodeError> {
+        profiling::function_scope!();
+        let mut op_reader = reader.check_opcode(Self::META)?;
+        Ok(Self {
+            id_result_type: OperandEncoding::decode(&mut op_reader)?,
+            id_result: OperandEncoding::decode(&mut op_reader)?,
+            level: OperandEncoding::decode_last(&mut op_reader)?,
+        })
+    }
+    fn dis_fmt(&self, f: &mut Formatter<'_>, ctx: &DisContext) -> std::fmt::Result {
+        profiling::function_scope!();
+        let ctx = OperandDisContext {
+            id_result: Some(self.id_result),
+            id_result_type: Some(self.id_result_type),
+            ctx,
+        };
+        let rspirv_space = ctx.rspirv_space();
+        write!(
+            f,
+            "{}OpGetInstanceCustomIndexAtLevelAMDX{rspirv_space}{}{rspirv_space}{}",
+            ctx.id_result_writer(),
+            self.id_result_type.dis(ctx),
+            self.level.dis(ctx)
+        )
+    }
+}
+#[derive(Clone, Debug, Eq, PartialEq, Hash)]
+pub struct OpGetInstanceIdAtLevelAMDX {
+    pub id_result_type: IdResultType,
+    pub id_result: IdResult,
+    pub level: IdRef,
+}
+impl Inst for OpGetInstanceIdAtLevelAMDX {
+    const META: &InstMeta = &OP_GET_INSTANCE_ID_AT_LEVEL_AMDX;
+}
+impl InstEncoding for OpGetInstanceIdAtLevelAMDX {
+    type IdResult = IdResult;
+    type IdResultType = IdResultType;
+    fn id_result(&self) -> Self::IdResult {
+        self.id_result
+    }
+    fn id_result_type(&self) -> Self::IdResultType {
+        self.id_result_type
+    }
+    fn encode(&self, writer: &mut impl WordWriter) {
+        profiling::function_scope!();
+        let len = 1
+            + OperandEncoding::word_len(&self.id_result_type)
+            + OperandEncoding::word_len(&self.id_result)
+            + OperandEncoding::word_len(&self.level);
+        writer.write_op(Self::META.opcode, len);
+        OperandEncoding::encode(&self.id_result_type, &mut *writer);
+        OperandEncoding::encode(&self.id_result, &mut *writer);
+        OperandEncoding::encode(&self.level, &mut *writer);
+    }
+    fn decode(reader: InstReader<'_>) -> Result<Self, DecodeError> {
+        profiling::function_scope!();
+        let mut op_reader = reader.check_opcode(Self::META)?;
+        Ok(Self {
+            id_result_type: OperandEncoding::decode(&mut op_reader)?,
+            id_result: OperandEncoding::decode(&mut op_reader)?,
+            level: OperandEncoding::decode_last(&mut op_reader)?,
+        })
+    }
+    fn dis_fmt(&self, f: &mut Formatter<'_>, ctx: &DisContext) -> std::fmt::Result {
+        profiling::function_scope!();
+        let ctx = OperandDisContext {
+            id_result: Some(self.id_result),
+            id_result_type: Some(self.id_result_type),
+            ctx,
+        };
+        let rspirv_space = ctx.rspirv_space();
+        write!(
+            f,
+            "{}OpGetInstanceIdAtLevelAMDX{rspirv_space}{}{rspirv_space}{}",
+            ctx.id_result_writer(),
+            self.id_result_type.dis(ctx),
+            self.level.dis(ctx)
+        )
+    }
+}
+#[derive(Clone, Debug, Eq, PartialEq, Hash)]
+pub struct OpGetObjectToWorldAtLevelAMDX {
+    pub id_result_type: IdResultType,
+    pub id_result: IdResult,
+    pub level: IdRef,
+}
+impl Inst for OpGetObjectToWorldAtLevelAMDX {
+    const META: &InstMeta = &OP_GET_OBJECT_TO_WORLD_AT_LEVEL_AMDX;
+}
+impl InstEncoding for OpGetObjectToWorldAtLevelAMDX {
+    type IdResult = IdResult;
+    type IdResultType = IdResultType;
+    fn id_result(&self) -> Self::IdResult {
+        self.id_result
+    }
+    fn id_result_type(&self) -> Self::IdResultType {
+        self.id_result_type
+    }
+    fn encode(&self, writer: &mut impl WordWriter) {
+        profiling::function_scope!();
+        let len = 1
+            + OperandEncoding::word_len(&self.id_result_type)
+            + OperandEncoding::word_len(&self.id_result)
+            + OperandEncoding::word_len(&self.level);
+        writer.write_op(Self::META.opcode, len);
+        OperandEncoding::encode(&self.id_result_type, &mut *writer);
+        OperandEncoding::encode(&self.id_result, &mut *writer);
+        OperandEncoding::encode(&self.level, &mut *writer);
+    }
+    fn decode(reader: InstReader<'_>) -> Result<Self, DecodeError> {
+        profiling::function_scope!();
+        let mut op_reader = reader.check_opcode(Self::META)?;
+        Ok(Self {
+            id_result_type: OperandEncoding::decode(&mut op_reader)?,
+            id_result: OperandEncoding::decode(&mut op_reader)?,
+            level: OperandEncoding::decode_last(&mut op_reader)?,
+        })
+    }
+    fn dis_fmt(&self, f: &mut Formatter<'_>, ctx: &DisContext) -> std::fmt::Result {
+        profiling::function_scope!();
+        let ctx = OperandDisContext {
+            id_result: Some(self.id_result),
+            id_result_type: Some(self.id_result_type),
+            ctx,
+        };
+        let rspirv_space = ctx.rspirv_space();
+        write!(
+            f,
+            "{}OpGetObjectToWorldAtLevelAMDX{rspirv_space}{}{rspirv_space}{}",
+            ctx.id_result_writer(),
+            self.id_result_type.dis(ctx),
+            self.level.dis(ctx)
+        )
+    }
+}
+#[derive(Clone, Debug, Eq, PartialEq, Hash)]
+pub struct OpGetWorldToObjectAtLevelAMDX {
+    pub id_result_type: IdResultType,
+    pub id_result: IdResult,
+    pub level: IdRef,
+}
+impl Inst for OpGetWorldToObjectAtLevelAMDX {
+    const META: &InstMeta = &OP_GET_WORLD_TO_OBJECT_AT_LEVEL_AMDX;
+}
+impl InstEncoding for OpGetWorldToObjectAtLevelAMDX {
+    type IdResult = IdResult;
+    type IdResultType = IdResultType;
+    fn id_result(&self) -> Self::IdResult {
+        self.id_result
+    }
+    fn id_result_type(&self) -> Self::IdResultType {
+        self.id_result_type
+    }
+    fn encode(&self, writer: &mut impl WordWriter) {
+        profiling::function_scope!();
+        let len = 1
+            + OperandEncoding::word_len(&self.id_result_type)
+            + OperandEncoding::word_len(&self.id_result)
+            + OperandEncoding::word_len(&self.level);
+        writer.write_op(Self::META.opcode, len);
+        OperandEncoding::encode(&self.id_result_type, &mut *writer);
+        OperandEncoding::encode(&self.id_result, &mut *writer);
+        OperandEncoding::encode(&self.level, &mut *writer);
+    }
+    fn decode(reader: InstReader<'_>) -> Result<Self, DecodeError> {
+        profiling::function_scope!();
+        let mut op_reader = reader.check_opcode(Self::META)?;
+        Ok(Self {
+            id_result_type: OperandEncoding::decode(&mut op_reader)?,
+            id_result: OperandEncoding::decode(&mut op_reader)?,
+            level: OperandEncoding::decode_last(&mut op_reader)?,
+        })
+    }
+    fn dis_fmt(&self, f: &mut Formatter<'_>, ctx: &DisContext) -> std::fmt::Result {
+        profiling::function_scope!();
+        let ctx = OperandDisContext {
+            id_result: Some(self.id_result),
+            id_result_type: Some(self.id_result_type),
+            ctx,
+        };
+        let rspirv_space = ctx.rspirv_space();
+        write!(
+            f,
+            "{}OpGetWorldToObjectAtLevelAMDX{rspirv_space}{}{rspirv_space}{}",
+            ctx.id_result_writer(),
+            self.id_result_type.dis(ctx),
+            self.level.dis(ctx)
+        )
+    }
+}
+#[derive(Clone, Debug, Eq, PartialEq, Hash)]
+pub struct OpRayQueryGetIntersectionInstanceLevelAMDX {
+    pub id_result_type: IdResultType,
+    pub id_result: IdResult,
+    pub ray_query: IdRef,
+    pub intersection: IdRef,
+}
+impl Inst for OpRayQueryGetIntersectionInstanceLevelAMDX {
+    const META: &InstMeta = &OP_RAY_QUERY_GET_INTERSECTION_INSTANCE_LEVEL_AMDX;
+}
+impl InstEncoding for OpRayQueryGetIntersectionInstanceLevelAMDX {
+    type IdResult = IdResult;
+    type IdResultType = IdResultType;
+    fn id_result(&self) -> Self::IdResult {
+        self.id_result
+    }
+    fn id_result_type(&self) -> Self::IdResultType {
+        self.id_result_type
+    }
+    fn encode(&self, writer: &mut impl WordWriter) {
+        profiling::function_scope!();
+        let len = 1
+            + OperandEncoding::word_len(&self.id_result_type)
+            + OperandEncoding::word_len(&self.id_result)
+            + OperandEncoding::word_len(&self.ray_query)
+            + OperandEncoding::word_len(&self.intersection);
+        writer.write_op(Self::META.opcode, len);
+        OperandEncoding::encode(&self.id_result_type, &mut *writer);
+        OperandEncoding::encode(&self.id_result, &mut *writer);
+        OperandEncoding::encode(&self.ray_query, &mut *writer);
+        OperandEncoding::encode(&self.intersection, &mut *writer);
+    }
+    fn decode(reader: InstReader<'_>) -> Result<Self, DecodeError> {
+        profiling::function_scope!();
+        let mut op_reader = reader.check_opcode(Self::META)?;
+        Ok(Self {
+            id_result_type: OperandEncoding::decode(&mut op_reader)?,
+            id_result: OperandEncoding::decode(&mut op_reader)?,
+            ray_query: OperandEncoding::decode(&mut op_reader)?,
+            intersection: OperandEncoding::decode_last(&mut op_reader)?,
+        })
+    }
+    fn dis_fmt(&self, f: &mut Formatter<'_>, ctx: &DisContext) -> std::fmt::Result {
+        profiling::function_scope!();
+        let ctx = OperandDisContext {
+            id_result: Some(self.id_result),
+            id_result_type: Some(self.id_result_type),
+            ctx,
+        };
+        let rspirv_space = ctx.rspirv_space();
+        write!(
+            f,
+            "{}OpRayQueryGetIntersectionInstanceLevelAMDX{rspirv_space}{}{rspirv_space}{}{}",
+            ctx.id_result_writer(),
+            self.id_result_type.dis(ctx),
+            self.ray_query.dis(ctx),
+            self.intersection.dis(ctx)
+        )
+    }
+}
+#[derive(Clone, Debug, Eq, PartialEq, Hash)]
+pub struct OpRayQueryGetIntersectionInstanceCustomIndexAtLevelAMDX {
+    pub id_result_type: IdResultType,
+    pub id_result: IdResult,
+    pub ray_query: IdRef,
+    pub intersection: IdRef,
+    pub level: IdRef,
+}
+impl Inst for OpRayQueryGetIntersectionInstanceCustomIndexAtLevelAMDX {
+    const META: &InstMeta = &OP_RAY_QUERY_GET_INTERSECTION_INSTANCE_CUSTOM_INDEX_AT_LEVEL_AMDX;
+}
+impl InstEncoding for OpRayQueryGetIntersectionInstanceCustomIndexAtLevelAMDX {
+    type IdResult = IdResult;
+    type IdResultType = IdResultType;
+    fn id_result(&self) -> Self::IdResult {
+        self.id_result
+    }
+    fn id_result_type(&self) -> Self::IdResultType {
+        self.id_result_type
+    }
+    fn encode(&self, writer: &mut impl WordWriter) {
+        profiling::function_scope!();
+        let len = 1
+            + OperandEncoding::word_len(&self.id_result_type)
+            + OperandEncoding::word_len(&self.id_result)
+            + OperandEncoding::word_len(&self.ray_query)
+            + OperandEncoding::word_len(&self.intersection)
+            + OperandEncoding::word_len(&self.level);
+        writer.write_op(Self::META.opcode, len);
+        OperandEncoding::encode(&self.id_result_type, &mut *writer);
+        OperandEncoding::encode(&self.id_result, &mut *writer);
+        OperandEncoding::encode(&self.ray_query, &mut *writer);
+        OperandEncoding::encode(&self.intersection, &mut *writer);
+        OperandEncoding::encode(&self.level, &mut *writer);
+    }
+    fn decode(reader: InstReader<'_>) -> Result<Self, DecodeError> {
+        profiling::function_scope!();
+        let mut op_reader = reader.check_opcode(Self::META)?;
+        Ok(Self {
+            id_result_type: OperandEncoding::decode(&mut op_reader)?,
+            id_result: OperandEncoding::decode(&mut op_reader)?,
+            ray_query: OperandEncoding::decode(&mut op_reader)?,
+            intersection: OperandEncoding::decode(&mut op_reader)?,
+            level: OperandEncoding::decode_last(&mut op_reader)?,
+        })
+    }
+    fn dis_fmt(&self, f: &mut Formatter<'_>, ctx: &DisContext) -> std::fmt::Result {
+        profiling::function_scope!();
+        let ctx = OperandDisContext {
+            id_result: Some(self.id_result),
+            id_result_type: Some(self.id_result_type),
+            ctx,
+        };
+        let rspirv_space = ctx.rspirv_space();
+        write!(
+            f,
+            "{}OpRayQueryGetIntersectionInstanceCustomIndexAtLevelAMDX{rspirv_space}{}{rspirv_space}{}{}{}",
+            ctx.id_result_writer(),
+            self.id_result_type.dis(ctx),
+            self.ray_query.dis(ctx),
+            self.intersection.dis(ctx),
+            self.level.dis(ctx)
+        )
+    }
+}
+#[derive(Clone, Debug, Eq, PartialEq, Hash)]
+pub struct OpRayQueryGetIntersectionInstanceIdAtLevelAMDX {
+    pub id_result_type: IdResultType,
+    pub id_result: IdResult,
+    pub ray_query: IdRef,
+    pub intersection: IdRef,
+    pub level: IdRef,
+}
+impl Inst for OpRayQueryGetIntersectionInstanceIdAtLevelAMDX {
+    const META: &InstMeta = &OP_RAY_QUERY_GET_INTERSECTION_INSTANCE_ID_AT_LEVEL_AMDX;
+}
+impl InstEncoding for OpRayQueryGetIntersectionInstanceIdAtLevelAMDX {
+    type IdResult = IdResult;
+    type IdResultType = IdResultType;
+    fn id_result(&self) -> Self::IdResult {
+        self.id_result
+    }
+    fn id_result_type(&self) -> Self::IdResultType {
+        self.id_result_type
+    }
+    fn encode(&self, writer: &mut impl WordWriter) {
+        profiling::function_scope!();
+        let len = 1
+            + OperandEncoding::word_len(&self.id_result_type)
+            + OperandEncoding::word_len(&self.id_result)
+            + OperandEncoding::word_len(&self.ray_query)
+            + OperandEncoding::word_len(&self.intersection)
+            + OperandEncoding::word_len(&self.level);
+        writer.write_op(Self::META.opcode, len);
+        OperandEncoding::encode(&self.id_result_type, &mut *writer);
+        OperandEncoding::encode(&self.id_result, &mut *writer);
+        OperandEncoding::encode(&self.ray_query, &mut *writer);
+        OperandEncoding::encode(&self.intersection, &mut *writer);
+        OperandEncoding::encode(&self.level, &mut *writer);
+    }
+    fn decode(reader: InstReader<'_>) -> Result<Self, DecodeError> {
+        profiling::function_scope!();
+        let mut op_reader = reader.check_opcode(Self::META)?;
+        Ok(Self {
+            id_result_type: OperandEncoding::decode(&mut op_reader)?,
+            id_result: OperandEncoding::decode(&mut op_reader)?,
+            ray_query: OperandEncoding::decode(&mut op_reader)?,
+            intersection: OperandEncoding::decode(&mut op_reader)?,
+            level: OperandEncoding::decode_last(&mut op_reader)?,
+        })
+    }
+    fn dis_fmt(&self, f: &mut Formatter<'_>, ctx: &DisContext) -> std::fmt::Result {
+        profiling::function_scope!();
+        let ctx = OperandDisContext {
+            id_result: Some(self.id_result),
+            id_result_type: Some(self.id_result_type),
+            ctx,
+        };
+        let rspirv_space = ctx.rspirv_space();
+        write!(
+            f,
+            "{}OpRayQueryGetIntersectionInstanceIdAtLevelAMDX{rspirv_space}{}{rspirv_space}{}{}{}",
+            ctx.id_result_writer(),
+            self.id_result_type.dis(ctx),
+            self.ray_query.dis(ctx),
+            self.intersection.dis(ctx),
+            self.level.dis(ctx)
+        )
+    }
+}
+#[derive(Clone, Debug, Eq, PartialEq, Hash)]
+pub struct OpRayQueryGetIntersectionObjectToWorldAtLevelAMDX {
+    pub id_result_type: IdResultType,
+    pub id_result: IdResult,
+    pub ray_query: IdRef,
+    pub intersection: IdRef,
+    pub level: IdRef,
+}
+impl Inst for OpRayQueryGetIntersectionObjectToWorldAtLevelAMDX {
+    const META: &InstMeta = &OP_RAY_QUERY_GET_INTERSECTION_OBJECT_TO_WORLD_AT_LEVEL_AMDX;
+}
+impl InstEncoding for OpRayQueryGetIntersectionObjectToWorldAtLevelAMDX {
+    type IdResult = IdResult;
+    type IdResultType = IdResultType;
+    fn id_result(&self) -> Self::IdResult {
+        self.id_result
+    }
+    fn id_result_type(&self) -> Self::IdResultType {
+        self.id_result_type
+    }
+    fn encode(&self, writer: &mut impl WordWriter) {
+        profiling::function_scope!();
+        let len = 1
+            + OperandEncoding::word_len(&self.id_result_type)
+            + OperandEncoding::word_len(&self.id_result)
+            + OperandEncoding::word_len(&self.ray_query)
+            + OperandEncoding::word_len(&self.intersection)
+            + OperandEncoding::word_len(&self.level);
+        writer.write_op(Self::META.opcode, len);
+        OperandEncoding::encode(&self.id_result_type, &mut *writer);
+        OperandEncoding::encode(&self.id_result, &mut *writer);
+        OperandEncoding::encode(&self.ray_query, &mut *writer);
+        OperandEncoding::encode(&self.intersection, &mut *writer);
+        OperandEncoding::encode(&self.level, &mut *writer);
+    }
+    fn decode(reader: InstReader<'_>) -> Result<Self, DecodeError> {
+        profiling::function_scope!();
+        let mut op_reader = reader.check_opcode(Self::META)?;
+        Ok(Self {
+            id_result_type: OperandEncoding::decode(&mut op_reader)?,
+            id_result: OperandEncoding::decode(&mut op_reader)?,
+            ray_query: OperandEncoding::decode(&mut op_reader)?,
+            intersection: OperandEncoding::decode(&mut op_reader)?,
+            level: OperandEncoding::decode_last(&mut op_reader)?,
+        })
+    }
+    fn dis_fmt(&self, f: &mut Formatter<'_>, ctx: &DisContext) -> std::fmt::Result {
+        profiling::function_scope!();
+        let ctx = OperandDisContext {
+            id_result: Some(self.id_result),
+            id_result_type: Some(self.id_result_type),
+            ctx,
+        };
+        let rspirv_space = ctx.rspirv_space();
+        write!(
+            f,
+            "{}OpRayQueryGetIntersectionObjectToWorldAtLevelAMDX{rspirv_space}{}{rspirv_space}{}{}{}",
+            ctx.id_result_writer(),
+            self.id_result_type.dis(ctx),
+            self.ray_query.dis(ctx),
+            self.intersection.dis(ctx),
+            self.level.dis(ctx)
+        )
+    }
+}
+#[derive(Clone, Debug, Eq, PartialEq, Hash)]
+pub struct OpRayQueryGetIntersectionWorldToObjectAtLevelAMDX {
+    pub id_result_type: IdResultType,
+    pub id_result: IdResult,
+    pub ray_query: IdRef,
+    pub intersection: IdRef,
+    pub level: IdRef,
+}
+impl Inst for OpRayQueryGetIntersectionWorldToObjectAtLevelAMDX {
+    const META: &InstMeta = &OP_RAY_QUERY_GET_INTERSECTION_WORLD_TO_OBJECT_AT_LEVEL_AMDX;
+}
+impl InstEncoding for OpRayQueryGetIntersectionWorldToObjectAtLevelAMDX {
+    type IdResult = IdResult;
+    type IdResultType = IdResultType;
+    fn id_result(&self) -> Self::IdResult {
+        self.id_result
+    }
+    fn id_result_type(&self) -> Self::IdResultType {
+        self.id_result_type
+    }
+    fn encode(&self, writer: &mut impl WordWriter) {
+        profiling::function_scope!();
+        let len = 1
+            + OperandEncoding::word_len(&self.id_result_type)
+            + OperandEncoding::word_len(&self.id_result)
+            + OperandEncoding::word_len(&self.ray_query)
+            + OperandEncoding::word_len(&self.intersection)
+            + OperandEncoding::word_len(&self.level);
+        writer.write_op(Self::META.opcode, len);
+        OperandEncoding::encode(&self.id_result_type, &mut *writer);
+        OperandEncoding::encode(&self.id_result, &mut *writer);
+        OperandEncoding::encode(&self.ray_query, &mut *writer);
+        OperandEncoding::encode(&self.intersection, &mut *writer);
+        OperandEncoding::encode(&self.level, &mut *writer);
+    }
+    fn decode(reader: InstReader<'_>) -> Result<Self, DecodeError> {
+        profiling::function_scope!();
+        let mut op_reader = reader.check_opcode(Self::META)?;
+        Ok(Self {
+            id_result_type: OperandEncoding::decode(&mut op_reader)?,
+            id_result: OperandEncoding::decode(&mut op_reader)?,
+            ray_query: OperandEncoding::decode(&mut op_reader)?,
+            intersection: OperandEncoding::decode(&mut op_reader)?,
+            level: OperandEncoding::decode_last(&mut op_reader)?,
+        })
+    }
+    fn dis_fmt(&self, f: &mut Formatter<'_>, ctx: &DisContext) -> std::fmt::Result {
+        profiling::function_scope!();
+        let ctx = OperandDisContext {
+            id_result: Some(self.id_result),
+            id_result_type: Some(self.id_result_type),
+            ctx,
+        };
+        let rspirv_space = ctx.rspirv_space();
+        write!(
+            f,
+            "{}OpRayQueryGetIntersectionWorldToObjectAtLevelAMDX{rspirv_space}{}{rspirv_space}{}{}{}",
+            ctx.id_result_writer(),
+            self.id_result_type.dis(ctx),
+            self.ray_query.dis(ctx),
+            self.intersection.dis(ctx),
+            self.level.dis(ctx)
+        )
+    }
+}
+#[derive(Clone, Debug, Eq, PartialEq, Hash)]
 pub struct OpHitObjectRecordHitMotionNV {
     pub hit_object: IdRef,
     pub acceleration_structure: IdRef,
@@ -49225,7 +49765,6 @@ impl InstEncoding for OpLoopControlINTEL {
 #[derive(Clone, Debug, Eq, PartialEq, Hash)]
 pub struct OpAliasDomainDeclINTEL {
     pub id_result: IdResult,
-    pub name: ZeroOrOne<IdRef>,
 }
 impl Inst for OpAliasDomainDeclINTEL {
     const META: &InstMeta = &OP_ALIAS_DOMAIN_DECL_INTEL;
@@ -49239,18 +49778,15 @@ impl InstEncoding for OpAliasDomainDeclINTEL {
     fn id_result_type(&self) -> Self::IdResultType {}
     fn encode(&self, writer: &mut impl WordWriter) {
         profiling::function_scope!();
-        let len =
-            1 + OperandEncoding::word_len(&self.id_result) + OperandEncoding::word_len(&self.name);
+        let len = 1 + OperandEncoding::word_len(&self.id_result);
         writer.write_op(Self::META.opcode, len);
         OperandEncoding::encode(&self.id_result, &mut *writer);
-        OperandEncoding::encode(&self.name, &mut *writer);
     }
     fn decode(reader: InstReader<'_>) -> Result<Self, DecodeError> {
         profiling::function_scope!();
         let mut op_reader = reader.check_opcode(Self::META)?;
         Ok(Self {
-            id_result: OperandEncoding::decode(&mut op_reader)?,
-            name: OperandEncoding::decode_last(&mut op_reader)?,
+            id_result: OperandEncoding::decode_last(&mut op_reader)?,
         })
     }
     fn dis_fmt(&self, f: &mut Formatter<'_>, ctx: &DisContext) -> std::fmt::Result {
@@ -49260,19 +49796,13 @@ impl InstEncoding for OpAliasDomainDeclINTEL {
             id_result_type: None,
             ctx,
         };
-        write!(
-            f,
-            "{}OpAliasDomainDeclINTEL{}",
-            ctx.id_result_writer(),
-            self.name.dis(ctx)
-        )
+        write!(f, "{}OpAliasDomainDeclINTEL", ctx.id_result_writer())
     }
 }
 #[derive(Clone, Debug, Eq, PartialEq, Hash)]
 pub struct OpAliasScopeDeclINTEL {
     pub id_result: IdResult,
     pub alias_domain: IdRef,
-    pub name: ZeroOrOne<IdRef>,
 }
 impl Inst for OpAliasScopeDeclINTEL {
     const META: &InstMeta = &OP_ALIAS_SCOPE_DECL_INTEL;
@@ -49288,20 +49818,17 @@ impl InstEncoding for OpAliasScopeDeclINTEL {
         profiling::function_scope!();
         let len = 1
             + OperandEncoding::word_len(&self.id_result)
-            + OperandEncoding::word_len(&self.alias_domain)
-            + OperandEncoding::word_len(&self.name);
+            + OperandEncoding::word_len(&self.alias_domain);
         writer.write_op(Self::META.opcode, len);
         OperandEncoding::encode(&self.id_result, &mut *writer);
         OperandEncoding::encode(&self.alias_domain, &mut *writer);
-        OperandEncoding::encode(&self.name, &mut *writer);
     }
     fn decode(reader: InstReader<'_>) -> Result<Self, DecodeError> {
         profiling::function_scope!();
         let mut op_reader = reader.check_opcode(Self::META)?;
         Ok(Self {
             id_result: OperandEncoding::decode(&mut op_reader)?,
-            alias_domain: OperandEncoding::decode(&mut op_reader)?,
-            name: OperandEncoding::decode_last(&mut op_reader)?,
+            alias_domain: OperandEncoding::decode_last(&mut op_reader)?,
         })
     }
     fn dis_fmt(&self, f: &mut Formatter<'_>, ctx: &DisContext) -> std::fmt::Result {
@@ -49313,10 +49840,9 @@ impl InstEncoding for OpAliasScopeDeclINTEL {
         };
         write!(
             f,
-            "{}OpAliasScopeDeclINTEL{}{}",
+            "{}OpAliasScopeDeclINTEL{}",
             ctx.id_result_writer(),
-            self.alias_domain.dis(ctx),
-            self.name.dis(ctx)
+            self.alias_domain.dis(ctx)
         )
     }
 }
@@ -52341,6 +52867,191 @@ impl InstEncoding for OpTypeTaskSequenceALTERA {
     }
 }
 #[derive(Clone, Debug, Eq, PartialEq, Hash)]
+pub struct OpSubgroupBitcastShuffleINTEL {
+    pub id_result_type: IdResultType,
+    pub id_result: IdResult,
+    pub operand: IdRef,
+}
+impl Inst for OpSubgroupBitcastShuffleINTEL {
+    const META: &InstMeta = &OP_SUBGROUP_BITCAST_SHUFFLE_INTEL;
+}
+impl InstEncoding for OpSubgroupBitcastShuffleINTEL {
+    type IdResult = IdResult;
+    type IdResultType = IdResultType;
+    fn id_result(&self) -> Self::IdResult {
+        self.id_result
+    }
+    fn id_result_type(&self) -> Self::IdResultType {
+        self.id_result_type
+    }
+    fn encode(&self, writer: &mut impl WordWriter) {
+        profiling::function_scope!();
+        let len = 1
+            + OperandEncoding::word_len(&self.id_result_type)
+            + OperandEncoding::word_len(&self.id_result)
+            + OperandEncoding::word_len(&self.operand);
+        writer.write_op(Self::META.opcode, len);
+        OperandEncoding::encode(&self.id_result_type, &mut *writer);
+        OperandEncoding::encode(&self.id_result, &mut *writer);
+        OperandEncoding::encode(&self.operand, &mut *writer);
+    }
+    fn decode(reader: InstReader<'_>) -> Result<Self, DecodeError> {
+        profiling::function_scope!();
+        let mut op_reader = reader.check_opcode(Self::META)?;
+        Ok(Self {
+            id_result_type: OperandEncoding::decode(&mut op_reader)?,
+            id_result: OperandEncoding::decode(&mut op_reader)?,
+            operand: OperandEncoding::decode_last(&mut op_reader)?,
+        })
+    }
+    fn dis_fmt(&self, f: &mut Formatter<'_>, ctx: &DisContext) -> std::fmt::Result {
+        profiling::function_scope!();
+        let ctx = OperandDisContext {
+            id_result: Some(self.id_result),
+            id_result_type: Some(self.id_result_type),
+            ctx,
+        };
+        let rspirv_space = ctx.rspirv_space();
+        write!(
+            f,
+            "{}OpSubgroupBitcastShuffleINTEL{rspirv_space}{}{rspirv_space}{}",
+            ctx.id_result_writer(),
+            self.id_result_type.dis(ctx),
+            self.operand.dis(ctx)
+        )
+    }
+}
+#[derive(Clone, Debug, Eq, PartialEq, Hash)]
+pub struct OpStochasticRoundFToFINTEL {
+    pub id_result_type: IdResultType,
+    pub id_result: IdResult,
+    pub value: IdRef,
+    pub seed: IdRef,
+    pub next_seed: ZeroOrOne<IdRef>,
+}
+impl Inst for OpStochasticRoundFToFINTEL {
+    const META: &InstMeta = &OP_STOCHASTIC_ROUND_F_TO_FINTEL;
+}
+impl InstEncoding for OpStochasticRoundFToFINTEL {
+    type IdResult = IdResult;
+    type IdResultType = IdResultType;
+    fn id_result(&self) -> Self::IdResult {
+        self.id_result
+    }
+    fn id_result_type(&self) -> Self::IdResultType {
+        self.id_result_type
+    }
+    fn encode(&self, writer: &mut impl WordWriter) {
+        profiling::function_scope!();
+        let len = 1
+            + OperandEncoding::word_len(&self.id_result_type)
+            + OperandEncoding::word_len(&self.id_result)
+            + OperandEncoding::word_len(&self.value)
+            + OperandEncoding::word_len(&self.seed)
+            + OperandEncoding::word_len(&self.next_seed);
+        writer.write_op(Self::META.opcode, len);
+        OperandEncoding::encode(&self.id_result_type, &mut *writer);
+        OperandEncoding::encode(&self.id_result, &mut *writer);
+        OperandEncoding::encode(&self.value, &mut *writer);
+        OperandEncoding::encode(&self.seed, &mut *writer);
+        OperandEncoding::encode(&self.next_seed, &mut *writer);
+    }
+    fn decode(reader: InstReader<'_>) -> Result<Self, DecodeError> {
+        profiling::function_scope!();
+        let mut op_reader = reader.check_opcode(Self::META)?;
+        Ok(Self {
+            id_result_type: OperandEncoding::decode(&mut op_reader)?,
+            id_result: OperandEncoding::decode(&mut op_reader)?,
+            value: OperandEncoding::decode(&mut op_reader)?,
+            seed: OperandEncoding::decode(&mut op_reader)?,
+            next_seed: OperandEncoding::decode_last(&mut op_reader)?,
+        })
+    }
+    fn dis_fmt(&self, f: &mut Formatter<'_>, ctx: &DisContext) -> std::fmt::Result {
+        profiling::function_scope!();
+        let ctx = OperandDisContext {
+            id_result: Some(self.id_result),
+            id_result_type: Some(self.id_result_type),
+            ctx,
+        };
+        let rspirv_space = ctx.rspirv_space();
+        write!(
+            f,
+            "{}OpStochasticRoundFToFINTEL{rspirv_space}{}{rspirv_space}{}{}{}",
+            ctx.id_result_writer(),
+            self.id_result_type.dis(ctx),
+            self.value.dis(ctx),
+            self.seed.dis(ctx),
+            self.next_seed.dis(ctx)
+        )
+    }
+}
+#[derive(Clone, Debug, Eq, PartialEq, Hash)]
+pub struct OpClampStochasticRoundFToSINTEL {
+    pub id_result_type: IdResultType,
+    pub id_result: IdResult,
+    pub value: IdRef,
+    pub seed: IdRef,
+    pub next_seed: ZeroOrOne<IdRef>,
+}
+impl Inst for OpClampStochasticRoundFToSINTEL {
+    const META: &InstMeta = &OP_CLAMP_STOCHASTIC_ROUND_F_TO_SINTEL;
+}
+impl InstEncoding for OpClampStochasticRoundFToSINTEL {
+    type IdResult = IdResult;
+    type IdResultType = IdResultType;
+    fn id_result(&self) -> Self::IdResult {
+        self.id_result
+    }
+    fn id_result_type(&self) -> Self::IdResultType {
+        self.id_result_type
+    }
+    fn encode(&self, writer: &mut impl WordWriter) {
+        profiling::function_scope!();
+        let len = 1
+            + OperandEncoding::word_len(&self.id_result_type)
+            + OperandEncoding::word_len(&self.id_result)
+            + OperandEncoding::word_len(&self.value)
+            + OperandEncoding::word_len(&self.seed)
+            + OperandEncoding::word_len(&self.next_seed);
+        writer.write_op(Self::META.opcode, len);
+        OperandEncoding::encode(&self.id_result_type, &mut *writer);
+        OperandEncoding::encode(&self.id_result, &mut *writer);
+        OperandEncoding::encode(&self.value, &mut *writer);
+        OperandEncoding::encode(&self.seed, &mut *writer);
+        OperandEncoding::encode(&self.next_seed, &mut *writer);
+    }
+    fn decode(reader: InstReader<'_>) -> Result<Self, DecodeError> {
+        profiling::function_scope!();
+        let mut op_reader = reader.check_opcode(Self::META)?;
+        Ok(Self {
+            id_result_type: OperandEncoding::decode(&mut op_reader)?,
+            id_result: OperandEncoding::decode(&mut op_reader)?,
+            value: OperandEncoding::decode(&mut op_reader)?,
+            seed: OperandEncoding::decode(&mut op_reader)?,
+            next_seed: OperandEncoding::decode_last(&mut op_reader)?,
+        })
+    }
+    fn dis_fmt(&self, f: &mut Formatter<'_>, ctx: &DisContext) -> std::fmt::Result {
+        profiling::function_scope!();
+        let ctx = OperandDisContext {
+            id_result: Some(self.id_result),
+            id_result_type: Some(self.id_result_type),
+            ctx,
+        };
+        let rspirv_space = ctx.rspirv_space();
+        write!(
+            f,
+            "{}OpClampStochasticRoundFToSINTEL{rspirv_space}{}{rspirv_space}{}{}{}",
+            ctx.id_result_writer(),
+            self.id_result_type.dis(ctx),
+            self.value.dis(ctx),
+            self.seed.dis(ctx),
+            self.next_seed.dis(ctx)
+        )
+    }
+}
+#[derive(Clone, Debug, Eq, PartialEq, Hash)]
 pub struct OpSubgroupBlockPrefetchINTEL {
     pub ptr: IdRef,
     pub num_bytes: IdRef,
@@ -53540,6 +54251,46 @@ impl InstEncoding for OpPredicatedStoreINTEL {
     }
 }
 #[derive(Clone, Debug, Eq, PartialEq, Hash)]
+pub struct OpPauseINTEL {
+    pub clocks: IdRef,
+}
+impl Inst for OpPauseINTEL {
+    const META: &InstMeta = &OP_PAUSE_INTEL;
+}
+impl InstEncoding for OpPauseINTEL {
+    type IdResult = ();
+    type IdResultType = ();
+    fn id_result(&self) -> Self::IdResult {}
+    fn id_result_type(&self) -> Self::IdResultType {}
+    fn encode(&self, writer: &mut impl WordWriter) {
+        profiling::function_scope!();
+        let len = 1 + OperandEncoding::word_len(&self.clocks);
+        writer.write_op(Self::META.opcode, len);
+        OperandEncoding::encode(&self.clocks, &mut *writer);
+    }
+    fn decode(reader: InstReader<'_>) -> Result<Self, DecodeError> {
+        profiling::function_scope!();
+        let mut op_reader = reader.check_opcode(Self::META)?;
+        Ok(Self {
+            clocks: OperandEncoding::decode_last(&mut op_reader)?,
+        })
+    }
+    fn dis_fmt(&self, f: &mut Formatter<'_>, ctx: &DisContext) -> std::fmt::Result {
+        profiling::function_scope!();
+        let ctx = OperandDisContext {
+            id_result: None,
+            id_result_type: None,
+            ctx,
+        };
+        write!(
+            f,
+            "{}OpPauseINTEL{}",
+            ctx.id_result_writer(),
+            self.clocks.dis(ctx)
+        )
+    }
+}
+#[derive(Clone, Debug, Eq, PartialEq, Hash)]
 pub struct OpGroupIMulKHR {
     pub id_result_type: IdResultType,
     pub id_result: IdResult,
@@ -54056,6 +54807,61 @@ impl InstEncoding for OpGroupLogicalXorKHR {
             self.execution.dis(ctx),
             self.operation.dis(ctx),
             self.x.dis(ctx)
+        )
+    }
+}
+#[derive(Clone, Debug, Eq, PartialEq, Hash)]
+pub struct OpClampConvertFToSINTEL {
+    pub id_result_type: IdResultType,
+    pub id_result: IdResult,
+    pub value: IdRef,
+}
+impl Inst for OpClampConvertFToSINTEL {
+    const META: &InstMeta = &OP_CLAMP_CONVERT_F_TO_SINTEL;
+}
+impl InstEncoding for OpClampConvertFToSINTEL {
+    type IdResult = IdResult;
+    type IdResultType = IdResultType;
+    fn id_result(&self) -> Self::IdResult {
+        self.id_result
+    }
+    fn id_result_type(&self) -> Self::IdResultType {
+        self.id_result_type
+    }
+    fn encode(&self, writer: &mut impl WordWriter) {
+        profiling::function_scope!();
+        let len = 1
+            + OperandEncoding::word_len(&self.id_result_type)
+            + OperandEncoding::word_len(&self.id_result)
+            + OperandEncoding::word_len(&self.value);
+        writer.write_op(Self::META.opcode, len);
+        OperandEncoding::encode(&self.id_result_type, &mut *writer);
+        OperandEncoding::encode(&self.id_result, &mut *writer);
+        OperandEncoding::encode(&self.value, &mut *writer);
+    }
+    fn decode(reader: InstReader<'_>) -> Result<Self, DecodeError> {
+        profiling::function_scope!();
+        let mut op_reader = reader.check_opcode(Self::META)?;
+        Ok(Self {
+            id_result_type: OperandEncoding::decode(&mut op_reader)?,
+            id_result: OperandEncoding::decode(&mut op_reader)?,
+            value: OperandEncoding::decode_last(&mut op_reader)?,
+        })
+    }
+    fn dis_fmt(&self, f: &mut Formatter<'_>, ctx: &DisContext) -> std::fmt::Result {
+        profiling::function_scope!();
+        let ctx = OperandDisContext {
+            id_result: Some(self.id_result),
+            id_result_type: Some(self.id_result_type),
+            ctx,
+        };
+        let rspirv_space = ctx.rspirv_space();
+        write!(
+            f,
+            "{}OpClampConvertFToSINTEL{rspirv_space}{}{rspirv_space}{}",
+            ctx.id_result_writer(),
+            self.id_result_type.dis(ctx),
+            self.value.dis(ctx)
         )
     }
 }

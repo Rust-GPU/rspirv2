@@ -2685,7 +2685,6 @@ pub enum StorageClass {
     ///Since SPIR-V 1.5
     PhysicalStorageBuffer = 5349u32,
     HitObjectAttributeNV = 5385u32,
-    ///Since SPIR-V 1.4
     TaskPayloadWorkgroupEXT = 5402u32,
     HitObjectAttributeEXT = 5411u32,
     CodeSectionINTEL = 5605u32,
@@ -5177,6 +5176,7 @@ pub enum BuiltIn {
     ShaderIndexAMDX = 5073u32,
     SamplerHeapEXT = 5122u32,
     ResourceHeapEXT = 5123u32,
+    HitInstanceLevelAMDX = 5190u32,
     ViewportMaskNV = 5253u32,
     SecondaryPositionNV = 5257u32,
     SecondaryViewportMaskNV = 5258u32,
@@ -5232,6 +5232,7 @@ pub enum BuiltIn {
     HitLSSRadiiNV = 5421u32,
     ClusterIDNV = 5436u32,
     CullMaskKHR = 6021u32,
+    DeviceBarrierExecutionValidINTEL = 6186u32,
 }
 #[allow(non_upper_case_globals)]
 impl BuiltIn {
@@ -5257,6 +5258,7 @@ impl BuiltIn {
     pub const WorldToObjectNV: Self = Self::WorldToObjectKHR;
     pub const HitKindNV: Self = Self::HitKindKHR;
     pub const IncomingRayFlagsNV: Self = Self::IncomingRayFlagsKHR;
+    pub const DeviceBarrierValidINTEL: Self = Self::DeviceBarrierExecutionValidINTEL;
 }
 #[cfg(feature = "bytemuck")]
 unsafe impl bytemuck::Zeroable for BuiltIn {}
@@ -5348,6 +5350,7 @@ unsafe impl OperandEncoding for BuiltIn {
             5073u32 => Self::ShaderIndexAMDX,
             5122u32 => Self::SamplerHeapEXT,
             5123u32 => Self::ResourceHeapEXT,
+            5190u32 => Self::HitInstanceLevelAMDX,
             5253u32 => Self::ViewportMaskNV,
             5257u32 => Self::SecondaryPositionNV,
             5258u32 => Self::SecondaryViewportMaskNV,
@@ -5403,6 +5406,7 @@ unsafe impl OperandEncoding for BuiltIn {
             5421u32 => Self::HitLSSRadiiNV,
             5436u32 => Self::ClusterIDNV,
             6021u32 => Self::CullMaskKHR,
+            6186u32 => Self::DeviceBarrierExecutionValidINTEL,
             _ => {
                 return Err(DecodeErrorKind::UnknownEnumVariant {
                     name: stringify!(BuiltIn),
@@ -5493,6 +5497,7 @@ unsafe impl OperandEncoding for BuiltIn {
             Self::ShaderIndexAMDX => write!(f, " ShaderIndexAMDX"),
             Self::SamplerHeapEXT => write!(f, " SamplerHeapEXT"),
             Self::ResourceHeapEXT => write!(f, " ResourceHeapEXT"),
+            Self::HitInstanceLevelAMDX => write!(f, " HitInstanceLevelAMDX"),
             Self::ViewportMaskNV => write!(f, " ViewportMaskNV"),
             Self::SecondaryPositionNV => write!(f, " SecondaryPositionNV"),
             Self::SecondaryViewportMaskNV => write!(f, " SecondaryViewportMaskNV"),
@@ -5560,6 +5565,9 @@ unsafe impl OperandEncoding for BuiltIn {
             Self::HitLSSRadiiNV => write!(f, " HitLSSRadiiNV"),
             Self::ClusterIDNV => write!(f, " ClusterIDNV"),
             Self::CullMaskKHR => write!(f, " CullMaskKHR"),
+            Self::DeviceBarrierExecutionValidINTEL => {
+                write!(f, " DeviceBarrierExecutionValidINTEL")
+            }
         }
     }
 }
@@ -5921,6 +5929,8 @@ pub enum Capability {
     ConstantDataKHR = 5146u32,
     PoisonFreezeKHR = 5156u32,
     WeakLinkageAMD = 5181u32,
+    RayTracingMultiLevelAccelerationStructureAMDX = 5191u32,
+    RayQueryMultiLevelAccelerationStructureAMDX = 5192u32,
     SampleMaskOverrideCoverageNV = 5249u32,
     GeometryShaderPassthroughNV = 5251u32,
     ShaderViewportIndexLayerEXT = 5254u32,
@@ -6076,9 +6086,14 @@ pub enum Capability {
     FPMaxErrorINTEL = 6169u32,
     FPGALatencyControlALTERA = 6171u32,
     FPGAArgumentInterfacesALTERA = 6174u32,
+    DeviceBarrierINTEL = 6185u32,
     GlobalVariableHostAccessINTEL = 6187u32,
     GlobalVariableFPGADecorationsALTERA = 6189u32,
+    SubgroupBitcastShuffleINTEL = 6207u32,
+    FloatConversionsFToFINTEL = 6215u32,
+    FloatConversionsFToSINTEL = 6216u32,
     SubgroupBufferPrefetchINTEL = 6220u32,
+    BFloat16ArithmeticEXT = 6226u32,
     Subgroup2DBlockIOINTEL = 6228u32,
     Subgroup2DBlockTransformINTEL = 6229u32,
     Subgroup2DBlockTransposeINTEL = 6230u32,
@@ -6087,8 +6102,14 @@ pub enum Capability {
     UntypedVariableLengthArrayINTEL = 6243u32,
     SpecConditionalINTEL = 6245u32,
     FunctionVariantsINTEL = 6246u32,
+    AtomicBFloat16AddINTEL = 6255u32,
+    AtomicBFloat16MinMaxINTEL = 6256u32,
     PredicatedIOINTEL = 6257u32,
+    AtomicInt16CompareExchangeINTEL = 6260u32,
+    Int16AtomicsINTEL = 6261u32,
+    AtomicBFloat16LoadStoreINTEL = 6262u32,
     RoundedDivideSqrtINTEL = 6265u32,
+    PauseINTEL = 6266u32,
     GroupUniformArithmeticKHR = 6400u32,
     TensorFloat32RoundingINTEL = 6425u32,
     MaskedGatherScatterINTEL = 6427u32,
@@ -6334,6 +6355,8 @@ unsafe impl OperandEncoding for Capability {
             5146u32 => Self::ConstantDataKHR,
             5156u32 => Self::PoisonFreezeKHR,
             5181u32 => Self::WeakLinkageAMD,
+            5191u32 => Self::RayTracingMultiLevelAccelerationStructureAMDX,
+            5192u32 => Self::RayQueryMultiLevelAccelerationStructureAMDX,
             5249u32 => Self::SampleMaskOverrideCoverageNV,
             5251u32 => Self::GeometryShaderPassthroughNV,
             5254u32 => Self::ShaderViewportIndexLayerEXT,
@@ -6469,9 +6492,14 @@ unsafe impl OperandEncoding for Capability {
             6169u32 => Self::FPMaxErrorINTEL,
             6171u32 => Self::FPGALatencyControlALTERA,
             6174u32 => Self::FPGAArgumentInterfacesALTERA,
+            6185u32 => Self::DeviceBarrierINTEL,
             6187u32 => Self::GlobalVariableHostAccessINTEL,
             6189u32 => Self::GlobalVariableFPGADecorationsALTERA,
+            6207u32 => Self::SubgroupBitcastShuffleINTEL,
+            6215u32 => Self::FloatConversionsFToFINTEL,
+            6216u32 => Self::FloatConversionsFToSINTEL,
             6220u32 => Self::SubgroupBufferPrefetchINTEL,
+            6226u32 => Self::BFloat16ArithmeticEXT,
             6228u32 => Self::Subgroup2DBlockIOINTEL,
             6229u32 => Self::Subgroup2DBlockTransformINTEL,
             6230u32 => Self::Subgroup2DBlockTransposeINTEL,
@@ -6480,8 +6508,14 @@ unsafe impl OperandEncoding for Capability {
             6243u32 => Self::UntypedVariableLengthArrayINTEL,
             6245u32 => Self::SpecConditionalINTEL,
             6246u32 => Self::FunctionVariantsINTEL,
+            6255u32 => Self::AtomicBFloat16AddINTEL,
+            6256u32 => Self::AtomicBFloat16MinMaxINTEL,
             6257u32 => Self::PredicatedIOINTEL,
+            6260u32 => Self::AtomicInt16CompareExchangeINTEL,
+            6261u32 => Self::Int16AtomicsINTEL,
+            6262u32 => Self::AtomicBFloat16LoadStoreINTEL,
             6265u32 => Self::RoundedDivideSqrtINTEL,
+            6266u32 => Self::PauseINTEL,
             6400u32 => Self::GroupUniformArithmeticKHR,
             6425u32 => Self::TensorFloat32RoundingINTEL,
             6427u32 => Self::MaskedGatherScatterINTEL,
@@ -6702,6 +6736,12 @@ unsafe impl OperandEncoding for Capability {
             Self::ConstantDataKHR => write!(f, " ConstantDataKHR"),
             Self::PoisonFreezeKHR => write!(f, " PoisonFreezeKHR"),
             Self::WeakLinkageAMD => write!(f, " WeakLinkageAMD"),
+            Self::RayTracingMultiLevelAccelerationStructureAMDX => {
+                write!(f, " RayTracingMultiLevelAccelerationStructureAMDX")
+            }
+            Self::RayQueryMultiLevelAccelerationStructureAMDX => {
+                write!(f, " RayQueryMultiLevelAccelerationStructureAMDX")
+            }
             Self::SampleMaskOverrideCoverageNV => {
                 write!(f, " SampleMaskOverrideCoverageNV")
             }
@@ -6939,15 +6979,22 @@ unsafe impl OperandEncoding for Capability {
             Self::FPGAArgumentInterfacesALTERA => {
                 write!(f, " FPGAArgumentInterfacesALTERA")
             }
+            Self::DeviceBarrierINTEL => write!(f, " DeviceBarrierINTEL"),
             Self::GlobalVariableHostAccessINTEL => {
                 write!(f, " GlobalVariableHostAccessINTEL")
             }
             Self::GlobalVariableFPGADecorationsALTERA => {
                 write!(f, " GlobalVariableFPGADecorationsALTERA")
             }
+            Self::SubgroupBitcastShuffleINTEL => {
+                write!(f, " SubgroupBitcastShuffleINTEL")
+            }
+            Self::FloatConversionsFToFINTEL => write!(f, " FloatConversionsFToFINTEL"),
+            Self::FloatConversionsFToSINTEL => write!(f, " FloatConversionsFToSINTEL"),
             Self::SubgroupBufferPrefetchINTEL => {
                 write!(f, " SubgroupBufferPrefetchINTEL")
             }
+            Self::BFloat16ArithmeticEXT => write!(f, " BFloat16ArithmeticEXT"),
             Self::Subgroup2DBlockIOINTEL => write!(f, " Subgroup2DBlockIOINTEL"),
             Self::Subgroup2DBlockTransformINTEL => {
                 write!(f, " Subgroup2DBlockTransformINTEL")
@@ -6966,8 +7013,18 @@ unsafe impl OperandEncoding for Capability {
             }
             Self::SpecConditionalINTEL => write!(f, " SpecConditionalINTEL"),
             Self::FunctionVariantsINTEL => write!(f, " FunctionVariantsINTEL"),
+            Self::AtomicBFloat16AddINTEL => write!(f, " AtomicBFloat16AddINTEL"),
+            Self::AtomicBFloat16MinMaxINTEL => write!(f, " AtomicBFloat16MinMaxINTEL"),
             Self::PredicatedIOINTEL => write!(f, " PredicatedIOINTEL"),
+            Self::AtomicInt16CompareExchangeINTEL => {
+                write!(f, " AtomicInt16CompareExchangeINTEL")
+            }
+            Self::Int16AtomicsINTEL => write!(f, " Int16AtomicsINTEL"),
+            Self::AtomicBFloat16LoadStoreINTEL => {
+                write!(f, " AtomicBFloat16LoadStoreINTEL")
+            }
             Self::RoundedDivideSqrtINTEL => write!(f, " RoundedDivideSqrtINTEL"),
+            Self::PauseINTEL => write!(f, " PauseINTEL"),
             Self::GroupUniformArithmeticKHR => write!(f, " GroupUniformArithmeticKHR"),
             Self::TensorFloat32RoundingINTEL => write!(f, " TensorFloat32RoundingINTEL"),
             Self::MaskedGatherScatterINTEL => write!(f, " MaskedGatherScatterINTEL"),
