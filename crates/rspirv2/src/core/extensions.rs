@@ -36,6 +36,8 @@ pub const EXTENSION_SPV_ALTERA_TASK_SEQUENCE: Extension =
     Extension::new("SPV_ALTERA_task_sequence");
 pub const EXTENSION_SPV_ALTERA_USM_STORAGE_CLASSES: Extension =
     Extension::new("SPV_ALTERA_usm_storage_classes");
+pub const EXTENSION_SPV_AMDX_MULTI_LEVEL_ACCELERATION_STRUCTURE: Extension =
+    Extension::new("SPV_AMDX_multi_level_acceleration_structure");
 pub const EXTENSION_SPV_AMDX_SHADER_ENQUEUE: Extension = Extension::new("SPV_AMDX_shader_enqueue");
 pub const EXTENSION_SPV_AMD_GPU_SHADER_HALF_FLOAT_FETCH: Extension =
     Extension::new("SPV_AMD_gpu_shader_half_float_fetch");
@@ -58,6 +60,8 @@ pub const EXTENSION_SPV_ARM_GRAPH: Extension = Extension::new("SPV_ARM_graph");
 pub const EXTENSION_SPV_ARM_TENSORS: Extension = Extension::new("SPV_ARM_tensors");
 pub const EXTENSION_SPV_EXT_ARITHMETIC_FENCE: Extension =
     Extension::new("SPV_EXT_arithmetic_fence");
+pub const EXTENSION_SPV_EXT_BFLOAT_16_ARITHMETIC: Extension =
+    Extension::new("SPV_EXT_bfloat16_arithmetic");
 pub const EXTENSION_SPV_EXT_COOPERATIVE_MATRIX_MAINTENANCE_1: Extension =
     Extension::new("SPV_EXT_cooperative_matrix_maintenance1");
 pub const EXTENSION_SPV_EXT_DEMOTE_TO_HELPER_INVOCATION: Extension =
@@ -109,6 +113,7 @@ pub const EXTENSION_SPV_GOOGLE_DECORATE_STRING: Extension =
 pub const EXTENSION_SPV_GOOGLE_HLSL_FUNCTIONALITY_1: Extension =
     Extension::new("SPV_GOOGLE_hlsl_functionality1");
 pub const EXTENSION_SPV_GOOGLE_USER_TYPE: Extension = Extension::new("SPV_GOOGLE_user_type");
+pub const EXTENSION_SPV_INTEL_16_BIT_ATOMICS: Extension = Extension::new("SPV_INTEL_16bit_atomics");
 pub const EXTENSION_SPV_INTEL_2_D_BLOCK_IO: Extension = Extension::new("SPV_INTEL_2d_block_io");
 pub const EXTENSION_SPV_INTEL_ARBITRARY_PRECISION_FIXED_POINT: Extension =
     Extension::new("SPV_INTEL_arbitrary_precision_fixed_point");
@@ -125,10 +130,14 @@ pub const EXTENSION_SPV_INTEL_BLOCKING_PIPES: Extension =
 pub const EXTENSION_SPV_INTEL_CACHE_CONTROLS: Extension =
     Extension::new("SPV_INTEL_cache_controls");
 pub const EXTENSION_SPV_INTEL_DEBUG_MODULE: Extension = Extension::new("SPV_INTEL_debug_module");
+pub const EXTENSION_SPV_INTEL_DEVICE_BARRIER: Extension =
+    Extension::new("SPV_INTEL_device_barrier");
 pub const EXTENSION_SPV_INTEL_DEVICE_SIDE_AVC_MOTION_ESTIMATION: Extension =
     Extension::new("SPV_INTEL_device_side_avc_motion_estimation");
 pub const EXTENSION_SPV_INTEL_FLOAT_CONTROLS_2: Extension =
     Extension::new("SPV_INTEL_float_controls2");
+pub const EXTENSION_SPV_INTEL_FP_CONVERSIONS: Extension =
+    Extension::new("SPV_INTEL_fp_conversions");
 pub const EXTENSION_SPV_INTEL_FP_FAST_MATH_MODE: Extension =
     Extension::new("SPV_INTEL_fp_fast_math_mode");
 pub const EXTENSION_SPV_INTEL_FP_MAX_ERROR: Extension = Extension::new("SPV_INTEL_fp_max_error");
@@ -177,6 +186,7 @@ pub const EXTENSION_SPV_INTEL_MEDIA_BLOCK_IO: Extension =
 pub const EXTENSION_SPV_INTEL_MEMORY_ACCESS_ALIASING: Extension =
     Extension::new("SPV_INTEL_memory_access_aliasing");
 pub const EXTENSION_SPV_INTEL_OPTNONE: Extension = Extension::new("SPV_INTEL_optnone");
+pub const EXTENSION_SPV_INTEL_PAUSE: Extension = Extension::new("SPV_INTEL_pause");
 pub const EXTENSION_SPV_INTEL_PREDICATED_IO: Extension = Extension::new("SPV_INTEL_predicated_io");
 pub const EXTENSION_SPV_INTEL_ROUNDED_DIVIDE_SQRT: Extension =
     Extension::new("SPV_INTEL_rounded_divide_sqrt");
@@ -185,6 +195,8 @@ pub const EXTENSION_SPV_INTEL_RUNTIME_ALIGNED: Extension =
 pub const EXTENSION_SPV_INTEL_SHADER_INTEGER_FUNCTIONS_2: Extension =
     Extension::new("SPV_INTEL_shader_integer_functions2");
 pub const EXTENSION_SPV_INTEL_SPLIT_BARRIER: Extension = Extension::new("SPV_INTEL_split_barrier");
+pub const EXTENSION_SPV_INTEL_SUBGROUP_BITCAST_SHUFFLE: Extension =
+    Extension::new("SPV_INTEL_subgroup_bitcast_shuffle");
 pub const EXTENSION_SPV_INTEL_SUBGROUP_BUFFER_PREFETCH: Extension =
     Extension::new("SPV_INTEL_subgroup_buffer_prefetch");
 pub const EXTENSION_SPV_INTEL_SUBGROUP_MATRIX_MULTIPLY_ACCUMULATE: Extension =
