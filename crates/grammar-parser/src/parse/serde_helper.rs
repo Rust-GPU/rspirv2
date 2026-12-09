@@ -1,4 +1,6 @@
 use serde::de;
+use serde::de::Error;
+use std::borrow::Cow;
 use std::fmt;
 
 pub fn num_or_hex<'de, D: de::Deserializer<'de>>(d: D) -> Result<u32, D::Error> {
@@ -24,4 +26,31 @@ pub fn num_or_hex<'de, D: de::Deserializer<'de>>(d: D) -> Result<u32, D::Error> 
     }
 
     d.deserialize_any(NumOrStr)
+}
+
+pub fn version_none_str_to_none<'de, D: de::Deserializer<'de>>(
+    d: D,
+) -> Result<Option<Cow<'de, str>>, D::Error> {
+    struct VersionNone;
+
+    impl<'de> de::Visitor<'de> for VersionNone {
+        type Value = Option<Cow<'de, str>>;
+
+        fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+            write!(formatter, "a string representing the spirv version")
+        }
+
+        fn visit_borrowed_str<E>(self, v: &'de str) -> Result<Self::Value, E>
+        where
+            E: Error,
+        {
+            if v == "None" {
+                Ok(None)
+            } else {
+                Ok(Some(Cow::Borrowed(v)))
+            }
+        }
+    }
+
+    d.deserialize_str(VersionNone)
 }
