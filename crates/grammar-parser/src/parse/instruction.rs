@@ -1,3 +1,4 @@
+use crate::parse::serde_helper::version_none_str_to_none;
 use crate::parse::{Capability, Extension, Import, Source};
 use smallvec::SmallVec;
 use std::borrow::Cow;
@@ -17,9 +18,14 @@ pub struct InstMeta<'a> {
     pub capabilities: SmallVec<[Capability<'a>; 2]>,
     #[serde(borrow, default)]
     pub extensions: SmallVec<[Extension<'a>; 1]>,
-    #[serde(borrow, default)]
+    #[serde(borrow, default, deserialize_with = "version_none_str_to_none")]
     pub version: Option<Cow<'a, str>>,
-    #[serde(borrow, default, rename = "lastVersion")]
+    #[serde(
+        borrow,
+        default,
+        rename = "lastVersion",
+        deserialize_with = "version_none_str_to_none"
+    )]
     pub last_version: Option<Cow<'a, str>>,
     #[serde(borrow, default)]
     pub aliases: SmallVec<[Cow<'a, str>; 1]>,
