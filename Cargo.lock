@@ -823,7 +823,7 @@ dependencies = [
 
 [[package]]
 name = "spv"
-version = "0.2.0+sdk-1.4.370"
+version = "0.0.0"
 dependencies = [
  "anstream",
  "anyhow",
