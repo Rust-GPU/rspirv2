@@ -15,7 +15,7 @@ members = [
 resolver = "3"
 
 [workspace.package]
-version = "0.2.0+sdk-1.4.370"
+version = "0.2.1+sdk-1.4.370"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/Rust-GPU/rspirv2/"
@@ -23,11 +23,11 @@ keywords = ["spirv", "vulkan", "graphics"]
 categories = ["rendering::graphics-api"]
 
 [workspace.dependencies]
-rspirv2 = { path = "crates/rspirv2", version = "0.2.0" }
-rspirv2-types = { path = "crates/rspirv2-types", version = "0.2.0" }
-rspirv2-grammar = { path = "crates/grammar", version = "0.2.0" }
-rspirv2-grammar-parser = { path = "crates/grammar-parser", version = "0.2.0" }
-rspirv2-tools-gen = { path = "crates/tools-gen", version = "0.2.0" }
+rspirv2 = { path = "crates/rspirv2", version = "0.2.1" }
+rspirv2-types = { path = "crates/rspirv2-types", version = "0.2.1" }
+rspirv2-grammar = { path = "crates/grammar", version = "0.2.1" }
+rspirv2-grammar-parser = { path = "crates/grammar-parser", version = "0.2.1" }
+rspirv2-tools-gen = { path = "crates/tools-gen", version = "0.2.1" }
 spv = { path = "tests" }
 
 anyhow = "1.0.100"
