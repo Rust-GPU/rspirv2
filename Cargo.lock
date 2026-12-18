@@ -90,7 +90,7 @@ checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
 
 [[package]]
 name = "autogen"
-version = "0.2.0+sdk-1.4.370"
+version = "0.2.1+sdk-1.4.370"
 dependencies = [
  "anyhow",
  "rspirv2-grammar",
@@ -99,7 +99,7 @@ dependencies = [
 
 [[package]]
 name = "bench"
-version = "0.2.0+sdk-1.4.370"
+version = "0.2.1+sdk-1.4.370"
 dependencies = [
  "criterion",
  "rspirv2",
@@ -311,7 +311,7 @@ checksum = "0e9c71c2167ca323c882b99918929403426e2373ea17242ff5653e0d5e1058be"
 
 [[package]]
 name = "examples"
-version = "0.2.0+sdk-1.4.370"
+version = "0.2.1+sdk-1.4.370"
 dependencies = [
  "anyhow",
  "clap",
@@ -644,7 +644,7 @@ checksum = "d902046e6a28a1e4c3cab97258a0ce11e994903f01c2d97a9447a0b3df85f4f6"
 
 [[package]]
 name = "rspirv2"
-version = "0.2.0+sdk-1.4.370"
+version = "0.2.1+sdk-1.4.370"
 dependencies = [
  "bitflags",
  "bytemuck",
@@ -656,7 +656,7 @@ dependencies = [
 
 [[package]]
 name = "rspirv2-grammar"
-version = "0.2.0+sdk-1.4.370"
+version = "0.2.1+sdk-1.4.370"
 dependencies = [
  "anyhow",
  "rspirv2-grammar-parser",
@@ -664,7 +664,7 @@ dependencies = [
 
 [[package]]
 name = "rspirv2-grammar-parser"
-version = "0.2.0+sdk-1.4.370"
+version = "0.2.1+sdk-1.4.370"
 dependencies = [
  "anyhow",
  "convert_case",
@@ -681,7 +681,7 @@ dependencies = [
 
 [[package]]
 name = "rspirv2-tools"
-version = "0.2.0+sdk-1.4.370"
+version = "0.2.1+sdk-1.4.370"
 dependencies = [
  "anstream",
  "anyhow",
@@ -693,7 +693,7 @@ dependencies = [
 
 [[package]]
 name = "rspirv2-tools-gen"
-version = "0.2.0+sdk-1.4.370"
+version = "0.2.1+sdk-1.4.370"
 dependencies = [
  "anstream",
  "anyhow",
@@ -706,7 +706,7 @@ dependencies = [
 
 [[package]]
 name = "rspirv2-types"
-version = "0.2.0+sdk-1.4.370"
+version = "0.2.1+sdk-1.4.370"
 dependencies = [
  "anstyle",
  "anyhow",
@@ -1163,7 +1163,7 @@ checksum = "589f6da84c646204747d1270a2a5661ea66ed1cced2631d546fdfb155959f9ec"
 
 [[package]]
 name = "xtask"
-version = "0.2.0+sdk-1.4.370"
+version = "0.2.1+sdk-1.4.370"
 dependencies = [
  "anyhow",
  "clap",
